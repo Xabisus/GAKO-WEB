@@ -6,8 +6,14 @@ function toggleAccordion(id) {
 
   // Close all
   document.querySelectorAll('.accordion-item').forEach(function(el) {
+    var p = el.querySelector('.accordion-panel');
+    if (p.classList.contains('open')) {
+      p.style.maxHeight = p.scrollHeight + 'px';
+      p.offsetHeight; // forzar reflow para que la transición arranque desde la altura real
+    }
     el.classList.remove('open');
-    el.querySelector('.accordion-panel').classList.remove('open');
+    p.classList.remove('open');
+    p.style.maxHeight = '';
     el.querySelector('.accordion-btn').setAttribute('aria-expanded', 'false');
   });
 
@@ -15,6 +21,11 @@ function toggleAccordion(id) {
   if (!isOpen) {
     item.classList.add('open');
     panel.classList.add('open');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+    // Tras la animación se libera la altura (cambio de idioma o de ancho de pantalla)
+    setTimeout(function() {
+      if (panel.classList.contains('open')) panel.style.maxHeight = 'none';
+    }, 550);
     btn.setAttribute('aria-expanded', 'true');
     // Smooth scroll to accordion
     setTimeout(function() {
@@ -25,6 +36,19 @@ function toggleAccordion(id) {
 
 (function initGakoMap() {
   var destinations = [
+    {
+      // Euskal Herria: base de GAKO. Falta foto propia (img: null muestra el hueco preparado)
+      name: { eu: 'Euskal Herria', es: 'Euskal Herria', en: 'Basque Country' },
+      subtitle: { eu: 'Gure etxea · Irun', es: 'Nuestra base · Irun', en: 'Our home base · Irun' },
+      flag: 'EH', year: '', lat: 43.338, lng: -1.789,
+      img: null,
+      desc: {
+        eu: 'Hemen jaio ginen eta hemendik abiatzen dira gure proiektu guztiak. Irunen dugu egoitza, eta Euskal Herrian garatzen ditugu, besteak beste, Donostiako FLASH argazkilaritza analogikoaren astea, Hustler Records-en ekitaldi urbanoak eta BAT IZAN agentzia.',
+        es: 'Aquí nacimos y de aquí parten todos nuestros proyectos. Nuestra sede está en Irun, y en Euskal Herria desarrollamos, entre otros, la semana de fotografía analógica FLASH en Donostia, los eventos urbanos de Hustler Records y la agencia BAT IZAN.',
+        en: 'This is where we were born and where all our projects start. Our base is in Irun, and in the Basque Country we run, among others, the FLASH analogue photography week in Donostia, Hustler Records\' urban events and the BAT IZAN agency.'
+      },
+      tags: { eu: ['Irun', 'Komunitatea', 'Proiektuak'], es: ['Irun', 'Comunidad', 'Proyectos'], en: ['Irun', 'Community', 'Projects'] }
+    },
     {
       name: { eu: 'Berlin', es: 'Berlín', en: 'Berlin' },
       subtitle: { eu: 'Berrikuntza eta Egitura · Azaroa–Abendua 2023', es: 'Innovación y Estructura · Nov–Dic 2023', en: 'Innovation & Structure · Nov–Dec 2023' },
@@ -100,8 +124,8 @@ function toggleAccordion(id) {
 
     destinations.forEach(function(dest) {
       var el = document.createElement('div');
-      el.className = 'gako-marker';
-      el.innerHTML = dest.flag;
+      el.className = 'gako-marker' + (dest.flag.length <= 3 && /^[A-Z]+$/.test(dest.flag) ? ' gako-marker--text' : '');
+      el.textContent = dest.flag;
       el.title = dest.name.es;
 
       var marker = L.marker([dest.lat, dest.lng], {
@@ -115,10 +139,23 @@ function toggleAccordion(id) {
         window._gakoActiveDestination = dest;
 
         var lang = window.currentLang || 'eu';
-        document.getElementById('country-img').src = dest.img;
-        document.getElementById('country-img').alt = dest.name[lang] || dest.name.es;
-        document.getElementById('country-flag').textContent = dest.flag;
-        document.getElementById('country-year').textContent = dest.year;
+        var imgEl = document.getElementById('country-img');
+        var imgPending = document.getElementById('country-img-pending');
+        if (dest.img) {
+          imgEl.src = dest.img;
+          imgEl.alt = dest.name[lang] || dest.name.es;
+          imgEl.hidden = false;
+          imgPending.hidden = true;
+        } else {
+          imgEl.removeAttribute('src');
+          imgEl.hidden = true;
+          imgPending.hidden = false;
+        }
+        // EH no tiene emoji de bandera: el marcador ya muestra el texto
+        document.getElementById('country-flag').textContent = /^[A-Z]+$/.test(dest.flag) ? '' : dest.flag;
+        var yearEl = document.getElementById('country-year');
+        yearEl.textContent = dest.year;
+        yearEl.hidden = !dest.year;
         document.getElementById('country-name').textContent = dest.name[lang] || dest.name.es;
         document.getElementById('country-subtitle').textContent = dest.subtitle[lang] || dest.subtitle.es;
         document.getElementById('country-desc').textContent = dest.desc[lang] || dest.desc.es;
@@ -216,6 +253,7 @@ const observer = new IntersectionObserver((entries) => {
 fadeEls.forEach(el => observer.observe(el));
 
 // --- Contact form validation ---
+function openMail(url) { window.location.href = url; }
 const contactForm = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
 
@@ -262,15 +300,13 @@ contactForm.addEventListener('submit', (e) => {
   }
 
   if (valid) {
-    const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Enviando...';
-    btn.disabled = true;
-    btn.style.opacity = '0.7';
-
-    setTimeout(() => {
-      contactForm.style.display = 'none';
-      formSuccess.classList.add('show');
-    }, 1000);
+    // La web es estática (sin servidor): el mensaje se envía desde el programa de correo del usuario
+    const company = document.getElementById('company').value.trim();
+    const subject = 'Web GAKO · ' + nameInput.value.trim() + (company ? ' (' + company + ')' : '');
+    const body = messageInput.value.trim() + '\n\n— ' + nameInput.value.trim() + (company ? ', ' + company : '') + '\n' + emailInput.value.trim();
+    openMail('mailto:gakoteamcompany@gakotc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    contactForm.style.display = 'none';
+    formSuccess.classList.add('show');
   }
 });
 
@@ -283,13 +319,31 @@ document.querySelectorAll('.form-input').forEach(input => {
   });
 });
 
-function goTo(pageId) {
+// Desplaza hasta una sección de la portada (p. ej. "Nor gara") teniendo en cuenta el navbar fijo
+function scrollToSection(id) {
+  const home = document.getElementById('page-inicio');
+  const wasActive = home && home.classList.contains('active');
+  if (!wasActive) goTo('inicio');
+  closeMobile();
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const nav = document.getElementById('navbar');
+    const offset = nav ? nav.offsetHeight : 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    history.replaceState(null, '', '#' + id);
+  }, wasActive ? 0 : 120);
+}
+
+function goTo(pageId, fromHistory) {
   // Nor Gara ya está dentro de Hasiera
   if (pageId === 'quienes') {
-    goTo('inicio');
-    setTimeout(() => document.getElementById('quienes').scrollIntoView({behavior: 'smooth'}), 350);
+    scrollToSection('quienes');
     return;
   }
+
+  closeMobile();
 
   // Hide all pages
   document.querySelectorAll('.page').forEach(p => {
@@ -327,24 +381,30 @@ function goTo(pageId) {
     if (pageId === 'extranjero' && window._gakoMapInit) window._gakoMapInit();
   }, 50);
 
-  // Update browser URL hash
-  history.pushState(null, '', '#' + pageId);
+  // Update browser URL hash (no se duplica la entrada al usar atrás/adelante)
+  if (!fromHistory) history.pushState(null, '', '#' + pageId);
 }
 
 // Handle back/forward browser buttons
 window.addEventListener('popstate', () => {
   const page = location.hash.replace('#', '') || 'inicio';
-  goTo(page);
+  goTo(page, true);
 });
 
 // Init on load based on hash
 document.addEventListener('DOMContentLoaded', () => {
   const page = location.hash.replace('#', '') || 'inicio';
-  goTo(page);
+  goTo(page, true);
 });
 
 const translations = {
   eu: {
+    "contact.form.privacy": "Bidaltzean, zure posta-aplikazioa irekiko da mezua gakoteamcompany@gakotc.com helbidera bidaltzeko. GAKOk zure datuak zure eskaerari erantzuteko soilik erabiliko ditu.",
+    "abroad.photo.pending": "Argazkia laster",
+    "stats.years": "Urte",
+    "stats.people": "Pertsona",
+    "hero.korea": "Hego Korea",
+    "hero.kicker": "Irun · Euskal Herria",
     "nav.inicio": "Hasiera",
     "nav.quienes": "Nor Gara",
     "nav.equipo": "Taldea",
@@ -356,7 +416,7 @@ const translations = {
     "hero.line2": "Konektatzen.",
     "hero.line3": "Etorkizuna",
     "hero.line4": "Sortzen.",
-    "hero.subtitle": "Talde ekintzaile bat gara, gure lurraldearen etorkizuna sormena, berrikuntza eta ilusioarekin sortu eta zaintzeko konpromiso sendoa duena.",
+    "hero.subtitle": "Irungo talde ekintzailea gara. Aholkularitza, eraldaketa soziala eta kultura uztartzen dituzten proiektuak sortzen ditugu.",
     "hero.btn1": "Gako ezagutu",
     "hero.btn2": "Proiektuak ikusi",
     "stats.projects": "Proiektu",
@@ -367,7 +427,7 @@ const translations = {
     "about.title2": "Gara",
     "about.p1": "GAKO gara talde ekintzaile bat, gure lurraldearen etorkizuna <strong style=\"color:#598196;font-weight:600;\">sormena</strong>, <strong style=\"color:#598196;font-weight:600;\">berrikuntza</strong> eta <strong style=\"color:#598196;font-weight:600;\">ilusioa</strong>ren bidez sortu eta zaintzeko konpromiso sendoa duena.",
     "about.p2": "",
-    "about.btn": "Gure lana ezagutu",
+    "about.btn": "Taldea ezagutu",
     "about.pillar1.title": "Maitasuna",
     "about.pillar1.desc": "Pasioa gure motorra da proiektu bakoitzean.",
     "about.pillar2.title": "Ilusioa",
@@ -375,7 +435,7 @@ const translations = {
     "about.pillar3.title": "Konpromezua",
     "about.pillar3.desc": "Lurraldearekiko eta pertsonekiko leialtasuna.",
     "about.pillar4.title": "Indarra",
-    "about.pillar4.desc": "Erronka guztien aurrean ambizioz jokatzea.",
+    "about.pillar4.desc": "Erronka guztien aurrean anbizioz jokatzea.",
     "projects.label": "Gure Proiektuak",
     "projects.title1": "Gure",
     "projects.title2": "Proiektuak",
@@ -434,15 +494,15 @@ const translations = {
     "abroad.title1": "Gure Atzerriko",
     "abroad.title2": "Egonaldia",
     "abroad.title3": "Munduan",
-    "abroad.desc": "Ikastera bidaiatzen dugu. Lau helmugatan berrikuntza, UX eta ongizate organizazionaleko ekosistemak esploratu ditugu.",
+    "abroad.desc": "Ikastera bidaiatzen dugu. Euskal Herritik abiatuta, lau helmugatan berrikuntza, UX eta ongizate organizazionaleko ekosistemak esploratu ditugu.",
     "abroad.stat.countries": "Herrialdeak",
     "abroad.stat.years": "Urteak",
     "abroad.stat.people": "Pertsonak",
     "abroad.map.hint": "Egonaldia arakatzeko markagailu bat sakatu",
     "abroad.map.default": "Mapa gaineko herrialde bat<br>hautatu gure<br>esperientzia ikusteko",
     "contact.location": "Kokapena",
-    "contact.success.title": "Mezua bidali da!",
-    "contact.success.desc": "24 orduren buruan harremanetan jarriko gara.",
+    "contact.success.title": "Zure posta-aplikazioa ireki da",
+    "contact.success.desc": "Bidali mezua bertatik. Ez bada ireki, idatzi gakoteamcompany@gakotc.com helbidera.",
     "privacy.back": "Itzuli",
     "privacy.label": "Lege Informazioa",
     "privacy.title": "Pribatutasun Politika",
@@ -562,6 +622,12 @@ const translations = {
     "cookies.manage.tools": "Cookie biltegira <a href=\"https:\/\/www.ghostery.com\/\" target=\"_blank\" class=\"text-[#598196] hover:underline\">Ghostery<\/a> edo <a href=\"https:\/\/www.youronlinechoices.com\/es\/\" target=\"_blank\" class=\"text-[#598196] hover:underline\">Your Online Choices<\/a> bezalako tresnekin ere kudea dezakezu."
   },
   es: {
+    "contact.form.privacy": "Al enviar, se abrirá tu aplicación de correo para mandar el mensaje a gakoteamcompany@gakotc.com. GAKO solo usará tus datos para responder a tu solicitud.",
+    "abroad.photo.pending": "Foto próximamente",
+    "stats.years": "Años",
+    "stats.people": "Personas",
+    "hero.korea": "Corea del Sur",
+    "hero.kicker": "Irun · Euskal Herria",
     "nav.inicio": "Inicio",
     "nav.quienes": "Quiénes Somos",
     "nav.equipo": "Equipo",
@@ -573,7 +639,7 @@ const translations = {
     "hero.line2": "Personas.",
     "hero.line3": "Creamos",
     "hero.line4": "Futuro.",
-    "hero.subtitle": "Somos un equipo emprendedor con el firme compromiso de crear y cuidar el futuro de nuestro territorio a través de la creatividad, la innovación y la ilusión.",
+    "hero.subtitle": "Somos un equipo emprendedor de Irun. Creamos proyectos que unen consultoría, transformación social y cultura.",
     "hero.btn1": "Descubrir Gako",
     "hero.btn2": "Ver Proyectos",
     "stats.projects": "Proyectos",
@@ -584,7 +650,7 @@ const translations = {
     "about.title2": "Somos",
     "about.p1": "GAKO somos un equipo emprendedor con el firme compromiso de crear y cuidar el futuro de nuestro territorio a través de la <strong style=\"color:#598196;font-weight:600;\">creatividad</strong>, la <strong style=\"color:#598196;font-weight:600;\">innovación</strong> y la <strong style=\"color:#598196;font-weight:600;\">ilusión</strong>.",
     "about.p2": "Tenemos claro que el cliente es muy importante, pero también los trabajadores. En GAKO realizamos análisis profundos, detectamos problemas de desconexión interna y creamos soluciones.",
-    "about.btn": "Conocer nuestro trabajo",
+    "about.btn": "Conoce al equipo",
     "about.pillar1.title": "Amor",
     "about.pillar1.desc": "La pasión es nuestro motor en cada proyecto.",
     "about.pillar2.title": "Ilusión",
@@ -651,15 +717,15 @@ const translations = {
     "abroad.title1": "Nuestra Estancia",
     "abroad.title2": "en el",
     "abroad.title3": "Extranjero",
-    "abroad.desc": "Viajamos para aprender. Exploramos ecosistemas de innovación, UX y bienestar organizacional en cuatro destinos que han marcado nuestra forma de trabajar.",
+    "abroad.desc": "Viajamos para aprender. Desde Euskal Herria, hemos explorado ecosistemas de innovación, UX y bienestar organizacional en cuatro destinos que han marcado nuestra forma de trabajar.",
     "abroad.stat.countries": "Países",
     "abroad.stat.years": "Años",
     "abroad.stat.people": "Personas",
     "abroad.map.hint": "Haz clic en un marcador para explorar la estancia",
     "abroad.map.default": "Selecciona un país<br>en el mapa para ver<br>nuestra experiencia",
     "contact.location": "Ubicación",
-    "contact.success.title": "¡Mensaje enviado con éxito!",
-    "contact.success.desc": "Nos pondremos en contacto contigo en menos de 24h.",
+    "contact.success.title": "Se ha abierto tu aplicación de correo",
+    "contact.success.desc": "Envía el mensaje desde ahí. Si no se ha abierto, escríbenos a gakoteamcompany@gakotc.com.",
     "privacy.back": "Volver",
     "privacy.label": "Información Legal",
     "privacy.title": "Política de Privacidad",
@@ -779,6 +845,12 @@ const translations = {
     "cookies.manage.tools": "También puede gestionar el almacén de cookies con herramientas como <a href=\"https:\/\/www.ghostery.com\/\" target=\"_blank\" class=\"text-[#598196] hover:underline\">Ghostery<\/a> o <a href=\"https:\/\/www.youronlinechoices.com\/es\/\" target=\"_blank\" class=\"text-[#598196] hover:underline\">Your Online Choices<\/a>."
   },
   en: {
+    "contact.form.privacy": "When you send it, your email app will open to send the message to gakoteamcompany@gakotc.com. GAKO will only use your data to reply to your request.",
+    "abroad.photo.pending": "Photo coming soon",
+    "stats.years": "Years",
+    "stats.people": "People",
+    "hero.korea": "South Korea",
+    "hero.kicker": "Irun · Basque Country",
     "nav.inicio": "Home",
     "nav.quienes": "Who We Are",
     "nav.equipo": "Team",
@@ -790,7 +862,7 @@ const translations = {
     "hero.line2": "People.",
     "hero.line3": "Building",
     "hero.line4": "the Future.",
-    "hero.subtitle": "We are an entrepreneurial team with a strong commitment to creating and nurturing the future of our territory through creativity, innovation and passion.",
+    "hero.subtitle": "We are an entrepreneurial team from Irun. We create projects that bring together consultancy, social transformation and culture.",
     "hero.btn1": "Discover Gako",
     "hero.btn2": "See Projects",
     "stats.projects": "Projects",
@@ -801,7 +873,7 @@ const translations = {
     "about.title2": "We Are",
     "about.p1": "GAKO is an entrepreneurial team with a strong commitment to creating and nurturing the future of our territory through <strong style=\"color:#598196;font-weight:600;\">creativity</strong>, <strong style=\"color:#598196;font-weight:600;\">innovation</strong> and <strong style=\"color:#598196;font-weight:600;\">passion</strong>.",
     "about.p2": "We believe the customer matters deeply — but so do the people inside organizations. At GAKO we do deep analysis, detect internal disconnection and create real solutions.",
-    "about.btn": "See our work",
+    "about.btn": "Meet the team",
     "about.pillar1.title": "Love",
     "about.pillar1.desc": "Passion drives us in every single project.",
     "about.pillar2.title": "Passion",
@@ -868,15 +940,15 @@ const translations = {
     "abroad.title1": "Our International",
     "abroad.title2": "Stay",
     "abroad.title3": "Abroad",
-    "abroad.desc": "We travel to learn. We have explored innovation, UX and organisational wellbeing ecosystems in four destinations that have shaped the way we work.",
+    "abroad.desc": "We travel to learn. Starting from the Basque Country, we have explored innovation, UX and organisational wellbeing ecosystems in four destinations that have shaped the way we work.",
     "abroad.stat.countries": "Countries",
     "abroad.stat.years": "Years",
     "abroad.stat.people": "People",
     "abroad.map.hint": "Click on a marker to explore the stay",
     "abroad.map.default": "Select a country<br>on the map to see<br>our experience",
     "contact.location": "Location",
-    "contact.success.title": "Message sent successfully!",
-    "contact.success.desc": "We will get in touch with you within 24 hours.",
+    "contact.success.title": "Your email app has opened",
+    "contact.success.desc": "Send the message from there. If it did not open, write to us at gakoteamcompany@gakotc.com.",
     "privacy.back": "Go back",
     "privacy.label": "Legal Information",
     "privacy.title": "Privacy Policy",

@@ -17,8 +17,9 @@ No necesita servidor ni proceso de compilación: es HTML, CSS y JavaScript puros
 │   ├── script.js           Lógica del sitio: navegación, idiomas (i18n), mapa, acordeones
 │   └── vendor/             Leaflet 1.9.4 (JS y licencia)
 ├── images/
-│   ├── logos/              Logos de los proyectos (bat-izan, klinbit, kuir, hstlr, sinedy, flash)
-│   ├── equipo/             Fotos del equipo
+│   ├── logos/              Logos de los proyectos (bat-izan, klinbit, bravea, kuir, hstlr, sinedy, flash, sondbox)
+│   ├── equipo/             Fotos originales del equipo
+│   │   └── web/            Fotos publicadas: recorte 4:5 (480×600), blanco y negro
 │   └── destinos/           Fotos de los destinos del mapa
 ├── fonts/                  Bebas Neue y Poppins (woff2, alojadas localmente)
 ├── icons/                  Iconos y favicons
@@ -77,3 +78,9 @@ Después abre <http://localhost:8000>.
 4. Guarda. En uno o dos minutos la web estará en `https://<usuario>.github.io/<repositorio>/`.
 
 Todas las rutas son relativas, así que el sitio funciona en la raíz de un dominio o dentro de un subdirectorio.
+
+## Recursos pendientes
+
+- **Logos que faltan**: Ahotsak, Amore, Keman y Sutan muestran una tarjeta con su nombre (`data-logo-pending` en `index.html`). Para poner el logo, sustituye esa tarjeta por un `<img class="proj-logo">` como en el resto de proyectos.
+- **Foto de Euskal Herria en el mapa**: en `js/script.js`, el destino de Euskal Herria tiene `img: null`; al añadir la foto en `images/destinos/` basta con poner su ruta.
+- **Fotos del equipo**: las versiones publicadas en `images/equipo/web/` se generan desde las originales con el mismo encuadre (4:5) y tratamiento en blanco y negro. Las fotos nuevas deben seguir ese formato.

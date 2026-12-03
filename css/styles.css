@@ -562,3 +562,245 @@
 .cookie-btn-primary:hover { background: #fff; border-color: #fff; }
 .cookie-btn-ghost { background: transparent; color: #e5eef2; border: 1.5px solid rgba(255,255,255,0.3); }
 .cookie-btn-ghost:hover { border-color: #fff; }
+
+/* ══════════════════════════════════════════════
+   Actualización 2026-12: portada, logo, proyectos, equipo
+   ══════════════════════════════════════════════ */
+
+/* ── Logo GAKO (mismo bloque en navbar y footer) ── */
+.gako-logo { display: inline-flex; align-items: flex-end; gap: 3px; text-decoration: none; }
+.gako-logo-word { font-family: 'Bebas Neue', sans-serif; line-height: 0.9; letter-spacing: 0.08em; font-size: 2rem; }
+.gako-logo-word span { display: block; }
+.gako-logo-ga { color: var(--gako-ga, #598196); }
+.gako-logo-ko { color: var(--gako-ko, #86B4C4); }
+.gako-logo-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gako-ko, #86B4C4); margin-bottom: 4px; }
+.gako-logo--footer { --gako-ga: #CCE9F6; --gako-ko: #86B4C4; }
+.gako-logo--footer .gako-logo-word { font-size: 2.4rem; }
+
+/* El navbar fijo no debe tapar el inicio de las secciones al hacer scroll */
+section[id] { scroll-margin-top: 84px; }
+
+/* ── Portada ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #eef8fc 0%, #CCE9F6 55%, #B1E0F4 100%);
+  padding: 120px 0 72px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -35%; right: -15%;
+  width: 70vw; height: 70vw;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero { padding: 140px 0 96px; min-height: 88vh; display: flex; align-items: center; }
+  .hero-inner { grid-template-columns: 1.05fr 0.95fr; gap: 64px; width: 100%; }
+}
+.hero-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #598196;
+  margin-bottom: 1.25rem;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 12vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #1a2d36;
+  margin-bottom: 1.5rem;
+}
+.hero-title span { display: block; }
+.hero-title .hero-accent { color: #598196; }
+@media (min-width: 1024px) { .hero-title { font-size: clamp(4.5rem, 6.4vw, 6.4rem); } }
+.hero-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #33505d;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 2.5rem; }
+.hero-actions .btn-outline { background: rgba(255,255,255,0.4); }
+.hero-stats { display: flex; gap: 32px; padding-top: 1.5rem; border-top: 1px solid rgba(89,129,150,0.25); max-width: 30rem; }
+.hero-stats dt { font-size: 2.6rem; }
+.hero-stats dd {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #598196;
+  margin-top: 2px;
+}
+.hero-visual { position: relative; }
+.hero-photo { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(26,45,54,0.18); background: #CCE9F6; }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo-main { aspect-ratio: 16 / 11; }
+.hero-photo-alt { display: none; }
+.hero-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.hero-route span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3d6070;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(89,129,150,0.2);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+@media (min-width: 1024px) {
+  .hero-visual { padding: 0 0 70px 40px; }
+  .hero-photo-main { aspect-ratio: 4 / 3; }
+  .hero-photo-alt {
+    display: block;
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 46%;
+    aspect-ratio: 4 / 3;
+    border: 6px solid #fff;
+  }
+  .hero-route { position: absolute; right: 0; bottom: 8px; justify-content: flex-end; max-width: 50%; }
+}
+
+/* ── Nor gara + balioak ── */
+.about { padding: 88px 0; background: #fff; }
+.about-grid { display: grid; gap: 24px; align-items: end; }
+@media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1.2fr; gap: 64px; } }
+.about-title { font-size: clamp(3rem, 7vw, 4.75rem); color: #1a2d36; }
+.about-text { color: #6b7280; font-weight: 300; font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.75rem; max-width: 38rem; }
+.values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin-top: 64px;
+}
+@media (min-width: 1024px) { .values { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+.value { border-top: 2px solid #CCE9F6; padding-top: 18px; }
+.value-num { font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 0.12em; color: #86B4C4; }
+.value-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.7rem; letter-spacing: 0.04em; color: #1a2d36; margin: 4px 0 6px; }
+.value-desc { font-size: 0.82rem; font-weight: 300; color: #6b7280; line-height: 1.6; }
+
+/* ── Mapa: marcador de texto (EH) y hueco de foto pendiente ── */
+.gako-marker--text { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem !important; letter-spacing: 0.06em; color: #fff; }
+#country-img[hidden] { display: none; }
+.country-img-pending {
+  height: 200px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: linear-gradient(135deg, #CCE9F6, #86B4C4);
+  color: #fff;
+}
+.country-img-pending[hidden] { display: none; }
+.country-img-pending span { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; letter-spacing: 0.08em; line-height: 1; }
+.country-img-pending small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9; }
+#country-year[hidden] { display: none; }
+
+/* ── Fichas de proyecto (formato común) ── */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.proj {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 28px 24px;
+  transition: background 0.2s ease;
+}
+.proj + .proj { border-top: 1px solid #e8f4fb; }
+.proj:hover { background: rgba(134,180,196,0.04); }
+@media (min-width: 640px) {
+  .proj { grid-template-columns: 180px 1fr; gap: 36px; padding: 32px 40px; align-items: start; }
+}
+.proj-logo-box {
+  position: relative;
+  width: 180px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.proj-logo-box .proj-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 160px;
+  max-height: 72px;
+  margin: 0;
+  object-fit: contain;
+}
+.proj-logo-box--big .proj-logo { max-height: 96px; }
+.proj-logo-box--wide .proj-logo { max-width: 175px; }
+a.proj-logo-box { transition: transform 0.2s ease; }
+a.proj-logo-box:hover { transform: translateY(-2px); }
+/* Proyectos sin logo: tarjeta con el nombre (hueco preparado para el logo definitivo) */
+.proj-logo-box--text {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f4fafd;
+  border: 1px solid #e3f2f9;
+}
+.proj-logo-box--text .proj-name { font-size: 1.35rem; font-weight: 400; color: #1a2d36; line-height: 1.05; }
+.proj-body { min-width: 0; }
+.proj .proj-desc { font-size: 0.86rem; line-height: 1.7; }
+.proj-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.proj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef7fb;
+  color: #3d6070;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.proj-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proj-chip svg { flex-shrink: 0; }
+.proj-chip:hover { background: #598196; color: #fff; }
+.proj-contact .proj-link { width: 30px; height: 30px; }
+@media (max-width: 639px) {
+  .proj-logo-box { width: 100%; max-width: 220px; height: 80px; }
+  .proj-logo-box--text { height: 64px; }
+}
+.proj-logo-box--text .proj-name[data-es] { font-size: 1.05rem; }
+
+/* ── Fotos del equipo: mismo formato (4:5), mismo recorte y tratamiento en blanco y negro ── */
+.team-photo { aspect-ratio: 4 / 5; overflow: hidden; background: #eef2f4; }
+.team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s ease; }
+.team-card:hover .team-photo img { transform: scale(1.03); }
+
+/* ── Footer: LinkedIn + email ── */
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.footer-mail { display: inline-flex; align-items: center; gap: 10px; color: #aaa; font-size: 0.82rem; transition: color 0.3s; }
+.footer-mail:hover { color: #86B4C4; }
+.footer-mail:hover .social-btn { border-color: #86B4C4; color: #86B4C4; }
+
+/* ── Formulario: aviso de privacidad ── */
+.form-privacy { margin-top: 14px; font-size: 0.72rem; line-height: 1.55; color: #8a96a0; }
+.form-privacy a { color: #598196; text-decoration: underline; margin-left: 2px; }

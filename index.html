@@ -1,13 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="eu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gako — Konektatu. Sortu. Hazi.</title>
+<meta name="description" content="GAKO, Irungo talde ekintzailea. Equipo emprendedor de Irun (Gipuzkoa): consultoría, transformación social y proyectos culturales.">
+<meta property="og:title" content="Gako — Konektatu. Sortu. Hazi.">
+<meta property="og:description" content="Equipo emprendedor de Irun (Gipuzkoa): consultoría, transformación social y proyectos culturales.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gakotc.com/">
+<meta name="theme-color" content="#598196">
 <link rel="preload" href="fonts/Poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/vendor/leaflet.css">
-<link rel="stylesheet" href="css/styles.css?v=2">
-<link rel="stylesheet" href="css/tailwind.css?v=2">
+<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/tailwind.css?v=4">
 </head>
 <body>
 
@@ -18,12 +24,9 @@
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
     <!-- Logo -->
-    <a href="#" onclick="goTo('inicio'); return false;" class="flex items-end gap-1 group">
-      <div class="leading-none">
-        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; line-height:1; color:#598196; letter-spacing:0.08em;">GA</div>
-        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; line-height:1; color:#86B4C4; letter-spacing:0.08em; margin-top:-4px;">KO</div>
-      </div>
-      <div style="width:4px; height:4px; border-radius:50%; background:#86B4C4; margin-bottom:6px;"></div>
+    <a href="#inicio" onclick="goTo('inicio'); return false;" class="gako-logo" aria-label="GAKO — Hasiera">
+      <span class="gako-logo-word"><span class="gako-logo-ga">GA</span><span class="gako-logo-ko">KO</span></span>
+      <span class="gako-logo-dot" aria-hidden="true"></span>
     </a>
 
     <!-- Desktop Nav -->
@@ -55,132 +58,98 @@
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="lg:hidden bg-white border-t border-gray-100 shadow-lg">
     <ul class="flex flex-col py-4 px-6 gap-4">
-      <li><a href="#" onclick="goTo('inicio'); return false;" class="nav-link block py-2" onclick="closeMobile()" data-i18n="nav.inicio">Hasiera</a></li>
-      <li><a href="#" onclick="goTo('equipo'); return false;" class="nav-link block py-2" onclick="closeMobile()" data-i18n="nav.equipo">Taldea</a></li>
-      <li><a href="#" onclick="goTo('proyectos'); return false;" class="nav-link block py-2" onclick="closeMobile()" data-i18n="nav.proyectos">Proiektuak</a></li>
-      <li><a href="#" onclick="goTo('extranjero'); return false;" class="nav-link block py-2" onclick="closeMobile()" data-i18n="nav.extranjero">Atzerrira</a></li>
-      <li><a href="#" onclick="goTo('contacto'); return false;" class="nav-link block py-2" onclick="closeMobile()" data-i18n="nav.contacto">Kontaktua</a></li>
-      <li><a href="#" onclick="goTo('contacto'); return false;" class="btn-primary text-center mt-2" onclick="closeMobile()" data-i18n="nav.cta">Lan egin dezagun</a></li>
+      <li><a href="#" onclick="goTo('inicio'); return false;" class="nav-link block py-2" data-i18n="nav.inicio">Hasiera</a></li>
+      <li><a href="#" onclick="goTo('equipo'); return false;" class="nav-link block py-2" data-i18n="nav.equipo">Taldea</a></li>
+      <li><a href="#" onclick="goTo('proyectos'); return false;" class="nav-link block py-2" data-i18n="nav.proyectos">Proiektuak</a></li>
+      <li><a href="#" onclick="goTo('extranjero'); return false;" class="nav-link block py-2" data-i18n="nav.extranjero">Atzerrira</a></li>
+      <li><a href="#" onclick="goTo('contacto'); return false;" class="nav-link block py-2" data-i18n="nav.contacto">Kontaktua</a></li>
+      <li><a href="#" onclick="goTo('contacto'); return false;" class="btn-primary text-center mt-2" data-i18n="nav.cta">Lan egin dezagun</a></li>
     </ul>
   </div>
 </nav>
 
 
 <!-- ████████ HERO ████████ -->
-<div id="page-inicio" class="page  active">
-<section id="inicio" class="hero-bg min-h-screen flex items-center pt-20">
-  <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
-    <div class="max-w-3xl">
+<div id="page-inicio" class="page active">
+<section id="inicio" class="hero">
+  <div class="hero-inner max-w-7xl mx-auto px-6">
 
-      <!-- Badge -->
-      <div class="fade-in flex flex-wrap gap-3 mb-8">
-        <span class="value-pill">✦ Maitasuna</span>
-        <span class="value-pill">✦ Ilusioa</span>
-        <span class="value-pill">✦ Konpromezua</span>
-        <span class="value-pill">✦ Indarra</span>
-      </div>
-
-      <!-- Title -->
-      <h1 class="fade-in section-title text-[5.5rem] md:text-[7.5rem] leading-none text-white mb-6"
-          style="text-shadow: 0 4px 24px rgba(89,129,150,0.3);">
-        <span data-i18n="hero.line1">Pertsonak</span><br>
-        <span style="color:#2a4a58;" data-i18n="hero.line2">Konektatzen.</span><br>
-        <span data-i18n="hero.line3">Etorkizuna</span><br>
-        <span style="color:#2a4a58;" data-i18n="hero.line4">Sortzen.</span>
+    <div class="hero-copy fade-in">
+      <p class="hero-kicker" data-i18n="hero.kicker">Irun · Euskal Herria</p>
+      <h1 class="hero-title">
+        <span data-i18n="hero.line1">Pertsonak</span>
+        <span class="hero-accent" data-i18n="hero.line2">Konektatzen.</span>
+        <span data-i18n="hero.line3">Etorkizuna</span>
+        <span class="hero-accent" data-i18n="hero.line4">Sortzen.</span>
       </h1>
-
-      <!-- Subtitle -->
-      <p class="fade-in text-lg md:text-xl text-slate-700 font-light max-w-xl mb-10 leading-relaxed" data-i18n="hero.subtitle">
-        Talde ekintzaile bat gara, gure lurraldearen etorkizuna sormena, berrikuntza eta ilusioarekin sortu eta zaintzeko konpromiso sendoa duena.
-      </p>
-
-      <!-- Buttons -->
-      <div class="fade-in flex flex-wrap gap-4 items-center mb-16">
-        <a onclick="document.getElementById('quienes').scrollIntoView({behavior:'smooth'})" class="btn-primary" href="#" data-i18n="hero.btn1">Gako ezagutu</a>
-        <a href="#" onclick="goTo('proyectos'); return false;" class="btn-outline" data-i18n="hero.btn2">Proiektuak ikusi</a>
+      <p class="hero-sub" data-i18n="hero.subtitle">Irungo talde ekintzailea gara. Aholkularitza, eraldaketa soziala eta kultura uztartzen dituzten proiektuak sortzen ditugu.</p>
+      <div class="hero-actions">
+        <a href="#quienes" onclick="scrollToSection('quienes'); return false;" class="btn-primary" data-i18n="hero.btn1">Gako ezagutu</a>
+        <a href="#contacto" onclick="goTo('contacto'); return false;" class="btn-outline" data-i18n="nav.cta">Lan egin dezagun</a>
       </div>
+      <dl class="hero-stats">
+        <div><dt class="stat-num">10</dt><dd data-i18n="stats.people">Pertsona</dd></div>
+        <div><dt class="stat-num">5</dt><dd data-i18n="stats.countries">Herrialde</dd></div>
+        <div><dt class="stat-num">3</dt><dd data-i18n="stats.years">Urte</dd></div>
+      </dl>
+    </div>
 
-      <!-- Scroll indicator -->
-      <div class="fade-in">
-        <div class="scroll-indicator">
-          <div class="scroll-dot"></div>
-        </div>
+    <div class="hero-visual fade-in" aria-hidden="true">
+      <figure class="hero-photo hero-photo-main">
+        <img src="images/destinos/india.jpg?v=3" alt="" width="1280" height="858" fetchpriority="high">
+      </figure>
+      <figure class="hero-photo hero-photo-alt">
+        <img src="images/destinos/berlin.jpg?v=3" alt="" width="1280" height="960">
+      </figure>
+      <div class="hero-route">
+        <span>Euskal Herria</span><span>Berlin</span><span>New York</span><span>India</span><span data-i18n="hero.korea">Hego Korea</span>
       </div>
     </div>
 
-    <!-- Stats floating card -->
-    <div class="hidden xl:flex absolute right-8 bottom-16 bg-white/80 backdrop-blur-md rounded-2xl p-8 shadow-xl gap-8 border border-white">
-      <div class="text-center">
-        <div class="stat-num">14</div>
-        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#86B4C4; margin-top:4px;" data-i18n="stats.projects">Proiektu</div>
-      </div>
-      <div style="width:1px; background:#e2e8f0;"></div>
-      <div class="text-center">
-        <div class="stat-num">4</div>
-        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#86B4C4; margin-top:4px;" data-i18n="stats.countries">Herrialde</div>
-      </div>
-      <div style="width:1px; background:#e2e8f0;"></div>
-      <div class="text-center">
-        <div class="stat-num">2026</div>
-        <div style="font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#86B4C4; margin-top:4px;" data-i18n="stats.edition">Edizioa</div>
-      </div>
-    </div>
   </div>
 </section>
 
 
-<section id="quienes" class="py-28 bg-white">
+<section id="quienes" class="about">
   <div class="max-w-7xl mx-auto px-6">
-
-    <div class="grid lg:grid-cols-2 gap-20 items-center">
-      <!-- Left -->
+    <div class="about-grid">
       <div class="fade-in">
         <div class="section-label deco-line mb-4" data-i18n="about.label">Guri Buruz</div>
-        <h2 class="section-title text-6xl md:text-7xl text-gray-900 mb-8"><span data-i18n="about.title1">Nor</span><br><span style="color:#86B4C4;" data-i18n="about.title2">Gara</span></h2>
-        <p class="text-gray-500 text-base leading-relaxed mb-6" style="font-weight:300;" data-i18n="about.p1">
+        <h2 class="section-title about-title"><span data-i18n="about.title1">Nor</span> <span style="color:#86B4C4;" data-i18n="about.title2">Gara</span></h2>
+      </div>
+      <div class="fade-in">
+        <p class="about-text" data-i18n="about.p1">
           GAKO gara talde ekintzaile bat, gure lurraldearen etorkizuna <strong style="color:#598196; font-weight:600;">sormena</strong>, <strong style="color:#598196; font-weight:600;">berrikuntza</strong> eta <strong style="color:#598196; font-weight:600;">ilusioa</strong>ren bidez sortu eta zaintzeko konpromiso sendoa duena.
         </p>
-        <a href="#" onclick="goTo('proyectos'); return false;" class="btn-primary" data-i18n="about.btn">Gure lana ezagutu</a>
-      </div>
-
-      <!-- Right: pillars -->
-      <div class="fade-in grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div class="bg-[#CCE9F6]/40 rounded-2xl p-6 border border-[#B1E0F4]">
-          <div class="w-10 h-10 rounded-lg bg-[#86B4C4] flex items-center justify-center mb-4">
-            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="section-title text-2xl text-gray-800 mb-2" data-i18n="about.pillar1.title">Maitasuna</h3>
-          <p class="text-gray-500 text-sm leading-relaxed" style="font-weight:300;" data-i18n="about.pillar1.desc">Pasioa gure motorra da proiektu bakoitzean.</p>
-        </div>
-
-        <div class="bg-[#598196]/10 rounded-2xl p-6 border border-[#86B4C4]/30">
-          <div class="w-10 h-10 rounded-lg bg-[#598196] flex items-center justify-center mb-4">
-            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3 class="section-title text-2xl text-gray-800 mb-2" data-i18n="about.pillar2.title">Ilusioa</h3>
-          <p class="text-gray-500 text-sm leading-relaxed" style="font-weight:300;" data-i18n="about.pillar2.desc">Berrikuntza sortzeko gogo bizia.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-[#CCE9F6] shadow-sm">
-          <div class="w-10 h-10 rounded-lg bg-[#B1E0F4] flex items-center justify-center mb-4">
-            <svg width="20" height="20" fill="none" stroke="#3d6070" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 class="section-title text-2xl text-gray-800 mb-2" data-i18n="about.pillar3.title">Konpromezua</h3>
-          <p class="text-gray-500 text-sm leading-relaxed" style="font-weight:300;" data-i18n="about.pillar3.desc">Lurraldearekiko eta pertsonekiko leialtasuna.</p>
-        </div>
-
-        <div class="bg-[#CCE9F6]/40 rounded-2xl p-6 border border-[#B1E0F4]">
-          <div class="w-10 h-10 rounded-lg bg-[#86B4C4] flex items-center justify-center mb-4">
-            <svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3 class="section-title text-2xl text-gray-800 mb-2" data-i18n="about.pillar4.title">Indarra</h3>
-          <p class="text-gray-500 text-sm leading-relaxed" style="font-weight:300;" data-i18n="about.pillar4.desc">Erronka guztien aurrean ambizioz jokatzea.</p>
-        </div>
+        <a href="#equipo" onclick="goTo('equipo'); return false;" class="btn-primary" data-i18n="about.btn">Taldea ezagutu</a>
       </div>
     </div>
+
+    <!-- Balioak -->
+    <ul class="values fade-in">
+      <li class="value">
+        <span class="value-num">01</span>
+        <h3 class="value-title" data-i18n="about.pillar1.title">Maitasuna</h3>
+        <p class="value-desc" data-i18n="about.pillar1.desc">Pasioa gure motorra da proiektu bakoitzean.</p>
+      </li>
+      <li class="value">
+        <span class="value-num">02</span>
+        <h3 class="value-title" data-i18n="about.pillar2.title">Ilusioa</h3>
+        <p class="value-desc" data-i18n="about.pillar2.desc">Berrikuntza sortzeko gogo bizia.</p>
+      </li>
+      <li class="value">
+        <span class="value-num">03</span>
+        <h3 class="value-title" data-i18n="about.pillar3.title">Konpromezua</h3>
+        <p class="value-desc" data-i18n="about.pillar3.desc">Lurraldearekiko eta pertsonekiko leialtasuna.</p>
+      </li>
+      <li class="value">
+        <span class="value-num">04</span>
+        <h3 class="value-title" data-i18n="about.pillar4.title">Indarra</h3>
+        <p class="value-desc" data-i18n="about.pillar4.desc">Erronka guztien aurrean anbizioz jokatzea.</p>
+      </li>
+    </ul>
   </div>
 </section>
-
 
 </div>
 
@@ -201,8 +170,8 @@
 
       <!-- Lore Atondo -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/lore-atondo.jpg" alt="Lore Atondo" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/lore-atondo.jpg?v=4" alt="Lore Atondo" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/lore-atondo-61b7bb36a/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Lore Atondo</a></h3>
@@ -216,8 +185,8 @@
 
       <!-- Mawete Barros -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/mawete-barros.jpg" alt="Mawete Barros" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/mawete-barros.jpg?v=4" alt="Mawete Barros" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/mawete-barros-soto-68179b309/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Mawete Barros</a></h3>
@@ -231,8 +200,8 @@
 
       <!-- Eneko Miguelez -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/eneko-miguelez.jpg" alt="Eneko Miguelez" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/eneko-miguelez.jpg?v=4" alt="Eneko Miguelez" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/eneko-miguelez-irisarri-308b32313/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Eneko Miguelez</a></h3>
@@ -246,8 +215,8 @@
 
       <!-- Amets Lanchas -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/amets-lanchas.jpg" alt="Amets Lanchas" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/amets-lanchas.jpg?v=4" alt="Amets Lanchas" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/amets-lanchas-1a0258328/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Amets Lanchas</a></h3>
@@ -261,8 +230,8 @@
 
       <!-- Amets Vazquez -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/amets-vazquez.jpg" alt="Amets Vazquez" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/amets-vazquez.jpg?v=4" alt="Amets Vazquez" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/amets-v%C3%A1zquez-roig-76393036a/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Amets Vazquez</a></h3>
@@ -276,8 +245,8 @@
 
       <!-- Xabier Isuskitza -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/xabier-isuskitza.jpg" alt="Xabier Isuskitza" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/xabier-isuskitza.jpg?v=4" alt="Xabier Isuskitza" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/xabier-isuskitza/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Xabier Isuskitza</a></h3>
@@ -291,8 +260,8 @@
 
       <!-- Inge Jimenez -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/inge-jimenez.jpg" alt="Inge Jimenez" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/inge-jimenez.jpg?v=4" alt="Inge Jimenez" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/inge-jimenez-aritzeta-4a7912313/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Inge Jimenez</a></h3>
@@ -306,8 +275,8 @@
 
       <!-- Garazi Moreno -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/garazi-moreno.jpg" alt="Garazi Moreno" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/garazi-moreno.jpg?v=4" alt="Garazi Moreno" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/garazi-moreno-alvarez-30b97532a/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Garazi Moreno</a></h3>
@@ -321,8 +290,8 @@
 
       <!-- Eider Arregui -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/eider-arregui.jpg" alt="Eider Arregui" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/eider-arregui.jpg?v=4" alt="Eider Arregui" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/eider-arregui-fominaya-86ab31313/?skipRedirect=true" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Eider Arregui</a></h3>
@@ -336,8 +305,8 @@
 
       <!-- Martin Ordoñez -->
       <div class="team-card bg-white rounded-2xl overflow-hidden border border-[#CCE9F6] text-center">
-        <div style="height:260px; overflow:hidden;">
-          <img src="images/equipo/martin-ordonez.jpg" alt="Martin Ordoñez" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+        <div class="team-photo">
+          <img src="images/equipo/web/martin-ordonez.jpg?v=4" alt="Martin Ordoñez" width="480" height="600" loading="lazy">
         </div>
         <div class="p-4">
           <h3 class="font-semibold text-gray-800 text-sm mb-0.5"><a href="https://www.linkedin.com/in/martin-ord%C3%B3%C3%B1ez-saizar-b43312206/" target="_blank" rel="noopener noreferrer" class="hover:text-[#598196] transition-colors">Martin Ordoñez</a></h3>
@@ -381,7 +350,7 @@
             <span class="accordion-number">01</span>
             <div>
               <div class="accordion-cat-title" data-es="Consultoría y Comunicación" data-eu="Aholkularitza eta Komunikazioa" data-en="Consulting &amp; Communication">Consultoría y Comunicación</div>
-              <div class="accordion-cat-sub" data-es="5 proyectos" data-eu="5 proiektu" data-en="5 projects">5 proyectos</div>
+              <div class="accordion-cat-sub" data-es="5 proyectos" data-eu="5 proiektu" data-en="5 projects">5 proiektu</div>
             </div>
           </div>
           <div class="accordion-icon">
@@ -392,56 +361,77 @@
           <div style="border-top: 1px solid #e8f4fb;">
 
             <!-- BAT IZAN -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="https://batizan.com/" target="_blank" rel="noopener noreferrer" aria-label="Bat Izan"><img class="proj-logo" src="images/logos/bat-izan.png?v=3" alt="BAT IZAN logo" loading="lazy"></a>
-                <div class="proj-links">
-                  <a href="https://batizan.com/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Web · Bat Izan" title="Web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            <article class="proj" id="proj-bat-izan">
+              <div class="proj-mark">
+                <a href="https://batizan.com/" target="_blank" rel="noopener noreferrer" class="proj-logo-box"><img class="proj-logo" src="images/logos/bat-izan.png?v=4" alt="Bat Izan" loading="lazy"></a>
+                <h3 class="visually-hidden">Bat Izan</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="BAT IZAN es una agencia de comunicación y marketing digital con estudio en Donostia. Somos tres emprendedoras jóvenes que conectamos con las nuevas plataformas para transformar la comunicación de cada marca con creatividad y cercanía. Trabajamos la gestión de redes sociales y la creación de contenido, la identidad visual y el branding, el diseño y desarrollo de landing pages, y la consultoría y formación." data-eu="BAT IZAN Donostian estudioa duen komunikazio eta marketin digitaleko agentzia da. Hiru ekintzaile gazte gara, eta plataforma berriekin konektatzen dugu marka bakoitzaren komunikazioa sormenez eta hurbiltasunez eraldatzeko. Sare sozialen kudeaketa eta eduki-sorkuntza, identitate bisuala eta brandinga, landing orrien diseinua eta garapena, eta aholkularitza eta prestakuntza lantzen ditugu." data-en="BAT IZAN is a communication and digital marketing agency with a studio in Donostia. We are three young entrepreneurs who connect with new platforms to transform each brand&#x27;s communication with creativity and closeness. We work on social media management and content creation, visual identity and branding, landing page design and development, and consultancy and training.">BAT IZAN Donostian estudioa duen komunikazio eta marketin digitaleko agentzia da. Hiru ekintzaile gazte gara, eta plataforma berriekin konektatzen dugu marka bakoitzaren komunikazioa sormenez eta hurbiltasunez eraldatzeko. Sare sozialen kudeaketa eta eduki-sorkuntza, identitate bisuala eta brandinga, landing orrien diseinua eta garapena, eta aholkularitza eta prestakuntza lantzen ditugu.</p>
+                <div class="proj-contact">
+                  <a href="https://batizan.com/" target="_blank" rel="noopener noreferrer" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>batizan.com</span></a>
+                  <a href="mailto:info@batizan.com" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>info@batizan.com</span></a>
                   <a href="https://www.instagram.com/batizan.marketing/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Bat Izan" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="Somos una agencia de marketing digital dedicada al desarrollo de marca y creación de contenido. En BAT IZAN conectamos con las nuevas plataformas para transformar la comunicación de tu marca. Somos un equipo joven con una visión actual y clara, apostando por herramientas digitales avanzadas para crear propuestas eficaces, creativas y adaptadas a las necesidades de cada marca." data-eu="Marketin digitaleko agentzia gara, markak garatzen eta edukiak sortzen dituena. BAT IZANen plataforma berriekin konektatzen dugu zure markaren komunikazioa eraldatzeko. Proiektu hau gaur egungo ikuspegi argiarekin garatzen dugun talde gaztea gara, marka bakoitzaren beharretara egokitutako proposamen pertsonalizatuak eskainiz." data-en="We are a digital marketing agency focused on brand development and content creation. At BAT IZAN we connect with new platforms to transform your brand's communication. We are a young team with a clear, up-to-date vision, offering personalised solutions tailored to each brand's needs.">Somos una agencia de marketing digital dedicada al desarrollo de marca y creación de contenido. En BAT IZAN conectamos con las nuevas plataformas para transformar la comunicación de tu marca. Somos un equipo joven con una visión actual y clara, apostando por herramientas digitales avanzadas para crear propuestas eficaces, creativas y adaptadas a las necesidades de cada marca.</p>
-            </div>
+            </article>
 
             <!-- MERKATU IKERKETA -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <div class="proj-name">MERKATU IKERKETA</div>
+            <article class="proj" id="proj-merkatu-ikerketa">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text"><h3 class="proj-name">MERKATU IKERKETA</h3></div>
               </div>
-              <p class="proj-desc" data-es="En Gako ofrecemos soluciones para ayudar a las empresas a identificar nuevas oportunidades, validar la entrada en nuevos países y tomar decisiones estratégicas con una visión clara y práctica. Somos una consultora de internacionalización formada por jóvenes emprendedores. Acompañamos a las empresas en su proceso de expansión a mercados globales, analizando de forma estructurada y eficaz las oportunidades de crecimiento. Nuestro trabajo no se basa solo en aportar información, sino en ofrecer un análisis profundo y orientación accionable para tomar decisiones con seguridad." data-eu="Gakon, enpresei aukera berriak identifikatzen, herrialde berrietara sartzea baliozkotzen eta erabaki estrategikoak ikuspegi argi eta praktiko batekin hartzen laguntzen ditugu. Nazioartekotze-aholkularitza gara, gazte ekintzaileek osatua. Enpresei merkatu globaletara zabaltzeko prozesuan laguntzen diegu, hazkunde-aukerak modu egituratu eta eraginkorrean aztertuz. Gure lana ez da soilik informazioa ematea, baizik eta analisi sakona eta ekintzarako orientazioa eskaintzea." data-en="At Gako we help companies identify new opportunities, validate entry into new markets and make strategic decisions with a clear, practical vision. We are an internationalisation consultancy made up of young entrepreneurs. We support businesses in their global expansion, analysing growth opportunities in a structured and effective way.">En Gako ofrecemos soluciones para ayudar a las empresas a identificar nuevas oportunidades, validar la entrada en nuevos países y tomar decisiones estratégicas con una visión clara y práctica. Somos una consultora de internacionalización formada por jóvenes emprendedores. Acompañamos a las empresas en su proceso de expansión a mercados globales, analizando de forma estructurada y eficaz las oportunidades de crecimiento. Nuestro trabajo no se basa solo en aportar información, sino en ofrecer un análisis profundo y orientación accionable para tomar decisiones con seguridad.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="En Gako ofrecemos soluciones para ayudar a las empresas a identificar nuevas oportunidades, validar la entrada en nuevos países y tomar decisiones estratégicas con una visión clara y práctica. Somos una consultora de internacionalización formada por jóvenes emprendedores. Acompañamos a las empresas en su proceso de expansión a mercados globales, analizando de forma estructurada y eficaz las oportunidades de crecimiento. Nuestro trabajo no se basa solo en aportar información, sino en ofrecer un análisis profundo y orientación accionable para tomar decisiones con seguridad." data-eu="Gakon, enpresei aukera berriak identifikatzen, herrialde berrietara sartzea baliozkotzen eta erabaki estrategikoak ikuspegi argi eta praktiko batekin hartzen laguntzen ditugu. Nazioartekotze-aholkularitza gara, gazte ekintzaileek osatua. Enpresei merkatu globaletara zabaltzeko prozesuan laguntzen diegu, hazkunde-aukerak modu egituratu eta eraginkorrean aztertuz. Gure lana ez da soilik informazioa ematea, baizik eta analisi sakona eta ekintzarako orientazioa eskaintzea." data-en="At Gako we help companies identify new opportunities, validate entry into new markets and make strategic decisions with a clear, practical vision. We are an internationalisation consultancy made up of young entrepreneurs. We support businesses in their global expansion, analysing growth opportunities in a structured and effective way.">Gakon, enpresei aukera berriak identifikatzen, herrialde berrietara sartzea baliozkotzen eta erabaki estrategikoak ikuspegi argi eta praktiko batekin hartzen laguntzen ditugu. Nazioartekotze-aholkularitza gara, gazte ekintzaileek osatua. Enpresei merkatu globaletara zabaltzeko prozesuan laguntzen diegu, hazkunde-aukerak modu egituratu eta eraginkorrean aztertuz. Gure lana ez da soilik informazioa ematea, baizik eta analisi sakona eta ekintzarako orientazioa eskaintzea.</p>
+                <div class="proj-contact">
+                  <a href="mailto:gakoteamcompany@gakotc.com" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>gakoteamcompany@gakotc.com</span></a>
+                </div>
+              </div>
+            </article>
 
             <!-- KLINBIT -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="http://klinbit.es/" target="_blank" rel="noopener noreferrer" aria-label="Klinbit"><img class="proj-logo" src="images/logos/klinbit.png?v=3" alt="KLINBIT logo" loading="lazy"></a>
-                <div class="proj-links">
-                  <a href="http://klinbit.es/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Web · Klinbit" title="Web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            <article class="proj" id="proj-klinbit">
+              <div class="proj-mark">
+                <a href="https://klinbit.es/" target="_blank" rel="noopener noreferrer" class="proj-logo-box"><img class="proj-logo" src="images/logos/klinbit.png?v=4" alt="Klinbit" loading="lazy"></a>
+                <h3 class="visually-hidden">Klinbit</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Somos una consultora de sostenibilidad y agencia de comunicación verde para festivales y eventos culturales. En Klinbit ayudamos a los eventos a medir y reducir su impacto ambiental y a comunicarlo con transparencia, con campañas alejadas del greenwashing. Creemos en la comunidad, el impacto, la transparencia y el ritmo." data-eu="Jaialdi eta ekitaldi kulturaletarako iraunkortasun-aholkularitza eta komunikazio berdeko agentzia gara. Klinbit-en ekitaldiei beren ingurumen-inpaktua neurtzen eta murrizten laguntzen diegu, baita gardentasunez komunikatzen ere, greenwashing-etik urrun dauden kanpainen bidez. Komunitatean, inpaktuan, gardentasunean eta erritmoan sinesten dugu." data-en="We are a sustainability consultancy and green communication agency for festivals and cultural events. At Klinbit we help events measure and reduce their environmental impact and communicate it transparently, through campaigns far removed from greenwashing. We believe in community, impact, transparency and rhythm.">Jaialdi eta ekitaldi kulturaletarako iraunkortasun-aholkularitza eta komunikazio berdeko agentzia gara. Klinbit-en ekitaldiei beren ingurumen-inpaktua neurtzen eta murrizten laguntzen diegu, baita gardentasunez komunikatzen ere, greenwashing-etik urrun dauden kanpainen bidez. Komunitatean, inpaktuan, gardentasunean eta erritmoan sinesten dugu.</p>
+                <div class="proj-contact">
+                  <a href="https://klinbit.es/" target="_blank" rel="noopener noreferrer" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>klinbit.es</span></a>
+                  <a href="mailto:contacto@klinbit.es" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>contacto@klinbit.es</span></a>
                   <a href="https://www.linkedin.com/company/146596004/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="LinkedIn · Klinbit" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="Somos una consultora de sostenibilidad y agencia de comunicación verde para festivales y eventos culturales. En Klinbit ayudamos a los eventos a medir y reducir su impacto ambiental y a comunicarlo con transparencia, con campañas alejadas del greenwashing. Creemos en la comunidad, el impacto, la transparencia y el ritmo." data-eu="Jaialdi eta ekitaldi kulturaletarako iraunkortasun-aholkularitza eta komunikazio berdeko agentzia gara. Klinbit-en ekitaldiei beren ingurumen-inpaktua neurtzen eta murrizten laguntzen diegu, baita gardentasunez komunikatzen ere, greenwashing-etik urrun dauden kanpainen bidez. Komunitatean, inpaktuan, gardentasunean eta erritmoan sinesten dugu." data-en="We are a sustainability consultancy and green communication agency for festivals and cultural events. At Klinbit we help events measure and reduce their environmental impact and communicate it transparently, through campaigns far removed from greenwashing. We believe in community, impact, transparency and rhythm.">Somos una consultora de sostenibilidad y agencia de comunicación verde para festivales y eventos culturales. En Klinbit ayudamos a los eventos a medir y reducir su impacto ambiental y a comunicarlo con transparencia, con campañas alejadas del greenwashing. Creemos en la comunidad, el impacto, la transparencia y el ritmo.</p>
-            </div>
+            </article>
 
-            <!-- BRAVEA (antes EVOSHION) -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="https://www.linkedin.com/company/bravea-estudio/" target="_blank" rel="noopener noreferrer" aria-label="Bravea"><img class="proj-logo" src="images/logos/bravea.png?v=3" alt="BRAVEA logo" loading="lazy"></a>
-                <div class="proj-links">
+            <!-- BRAVEA -->
+            <article class="proj" id="proj-bravea">
+              <div class="proj-mark">
+                <a href="https://www.linkedin.com/company/bravea-estudio/" target="_blank" rel="noopener noreferrer" class="proj-logo-box"><img class="proj-logo" src="images/logos/bravea.png?v=4" alt="Bravea" loading="lazy"></a>
+                <h3 class="visually-hidden">Bravea</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Bravea fusiona innovación, sostenibilidad y cultura para transformar la industria de la moda desde dos frentes complementarios: empresas (B2B) y sociedad (B2C). Nuestra propuesta se basa en un ecosistema sostenible e inclusivo, donde las empresas transforman su manera de producir y los consumidores aprenden a transformar su manera de consumir. Conectamos innovación y educación: creamos soluciones tangibles para marcas y experiencias transformadoras para las personas." data-eu="Braveak berrikuntza, jasangarritasuna eta kultura uztartzen ditu modaren industria bi alderdi osagarrietatik eraldatzeko: enpresak (B2B) eta gizartea (B2C). Gure proposamena ekosistema jasangarri eta inklusibo batean oinarritzen da, non enpresei ekoizten eta kontsumitzaileei kontsumitzen ikasteko esperientziak eskaintzen dizkieguun. Berrikuntza eta hezkuntza lotzen ditugu." data-en="Bravea fuses innovation, sustainability and culture to transform the fashion industry from two complementary fronts: businesses (B2B) and society (B2C). Our proposal is based on a sustainable, inclusive ecosystem where companies transform how they produce and consumers learn to transform how they consume. We connect innovation and education.">Braveak berrikuntza, jasangarritasuna eta kultura uztartzen ditu modaren industria bi alderdi osagarrietatik eraldatzeko: enpresak (B2B) eta gizartea (B2C). Gure proposamena ekosistema jasangarri eta inklusibo batean oinarritzen da, non enpresei ekoizten eta kontsumitzaileei kontsumitzen ikasteko esperientziak eskaintzen dizkieguun. Berrikuntza eta hezkuntza lotzen ditugu.</p>
+                <div class="proj-contact">
                   <a href="https://www.linkedin.com/company/bravea-estudio/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="LinkedIn · Bravea" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
                   <a href="https://www.instagram.com/bravea.estudio/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Bravea" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="Bravea fusiona innovación, sostenibilidad y cultura para transformar la industria de la moda desde dos frentes complementarios: empresas (B2B) y sociedad (B2C). Nuestra propuesta se basa en un ecosistema sostenible e inclusivo, donde las empresas transforman su manera de producir y los consumidores aprenden a transformar su manera de consumir. Conectamos innovación y educación: creamos soluciones tangibles para marcas y experiencias transformadoras para las personas." data-eu="Braveak berrikuntza, jasangarritasuna eta kultura uztartzen ditu modaren industria bi alderdi osagarrietatik eraldatzeko: enpresak (B2B) eta gizartea (B2C). Gure proposamena ekosistema jasangarri eta inklusibo batean oinarritzen da, non enpresei ekoizten eta kontsumitzaileei kontsumitzen ikasteko esperientziak eskaintzen dizkieguun. Berrikuntza eta hezkuntza lotzen ditugu." data-en="Bravea fuses innovation, sustainability and culture to transform the fashion industry from two complementary fronts: businesses (B2B) and society (B2C). Our proposal is based on a sustainable, inclusive ecosystem where companies transform how they produce and consumers learn to transform how they consume. We connect innovation and education.">Bravea fusiona innovación, sostenibilidad y cultura para transformar la industria de la moda desde dos frentes complementarios: empresas (B2B) y sociedad (B2C). Nuestra propuesta se basa en un ecosistema sostenible e inclusivo, donde las empresas transforman su manera de producir y los consumidores aprenden a transformar su manera de consumir. Conectamos innovación y educación: creamos soluciones tangibles para marcas y experiencias transformadoras para las personas.</p>
-            </div>
+            </article>
 
-            <!-- ANÁLISIS DE IMPACTO SOCIO-ECONÓMICO DE EVENTOS -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <div class="proj-name" data-es="Análisis de Impacto Socio-Económico de Eventos" data-eu="Ekitaldien Eragin Sozioekonomikoen Analisia" data-en="Socio-Economic Impact Analysis of Events">Análisis de Impacto Socio-Económico de Eventos</div>
+            <!-- ANÁLISIS DE IMPACTO -->
+            <article class="proj" id="proj-analisis-de-impacto">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text"><h3 class="proj-name" data-es="Análisis de Impacto Socio-Económico de Eventos" data-eu="Ekitaldien Eragin Sozioekonomikoen Analisia" data-en="Socio-Economic Impact Analysis of Events">Ekitaldien Eragin Sozioekonomikoen Analisia</h3></div>
               </div>
-              <p class="proj-desc" data-es="Transformamos datos en conocimiento estratégico mediante el análisis riguroso del impacto socio-económico de tus eventos. Identificamos el retorno tangible y el legado intangible generado en el entorno, permitiéndote tomar decisiones informadas y maximizar la rentabilidad social y económica de cada iniciativa." data-eu="Datuak ezagutza estrategiko bihurtzen ditugu zure ekitaldien eragin sozioekonomikoa zorrotz aztertuz. Ingurunean sortutako itzulera ukigarria eta ondare ukiezina identifikatzen ditugu, erabaki informatuak hartu eta ekimen bakoitzaren errentagarritasun soziala eta ekonomikoa maximizatzeko." data-en="We transform data into strategic knowledge through rigorous analysis of the socio-economic impact of your events. We identify the tangible return and intangible legacy generated in the environment, enabling informed decisions and maximising the social and economic profitability of each initiative.">Transformamos datos en conocimiento estratégico mediante el análisis riguroso del impacto socio-económico de tus eventos. Identificamos el retorno tangible y el legado intangible generado en el entorno, permitiéndote tomar decisiones informadas y maximizar la rentabilidad social y económica de cada iniciativa.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Transformamos datos en conocimiento estratégico mediante el análisis riguroso del impacto socio-económico de tus eventos. Identificamos el retorno tangible y el legado intangible generado en el entorno, permitiéndote tomar decisiones informadas y maximizar la rentabilidad social y económica de cada iniciativa." data-eu="Datuak ezagutza estrategiko bihurtzen ditugu zure ekitaldien eragin sozioekonomikoa zorrotz aztertuz. Ingurunean sortutako itzulera ukigarria eta ondare ukiezina identifikatzen ditugu, erabaki informatuak hartu eta ekimen bakoitzaren errentagarritasun soziala eta ekonomikoa maximizatzeko." data-en="We transform data into strategic knowledge through rigorous analysis of the socio-economic impact of your events. We identify the tangible return and intangible legacy generated in the environment, enabling informed decisions and maximising the social and economic profitability of each initiative.">Datuak ezagutza estrategiko bihurtzen ditugu zure ekitaldien eragin sozioekonomikoa zorrotz aztertuz. Ingurunean sortutako itzulera ukigarria eta ondare ukiezina identifikatzen ditugu, erabaki informatuak hartu eta ekimen bakoitzaren errentagarritasun soziala eta ekonomikoa maximizatzeko.</p>
+                <div class="proj-contact">
+                  <a href="mailto:gakoteamcompany@gakotc.com" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>gakoteamcompany@gakotc.com</span></a>
+                </div>
+              </div>
+            </article>
 
           </div>
         </div>
@@ -454,7 +444,7 @@
             <span class="accordion-number">02</span>
             <div>
               <div class="accordion-cat-title" data-es="Transformación Social" data-eu="Eraldaketa Soziala" data-en="Social Transformation">Transformación Social</div>
-              <div class="accordion-cat-sub" data-es="4 proyectos" data-eu="4 proiektu" data-en="4 projects">4 proyectos</div>
+              <div class="accordion-cat-sub" data-es="4 proyectos" data-eu="4 proiektu" data-en="4 projects">4 proiektu</div>
             </div>
           </div>
           <div class="accordion-icon">
@@ -465,39 +455,48 @@
           <div style="border-top: 1px solid #e8f4fb;">
 
             <!-- AHOTSAK -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <div class="proj-name">AHOTSAK</div>
+            <article class="proj" id="proj-ahotsak">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text" data-logo-pending="ahotsak"><h3 class="proj-name">AHOTSAK</h3></div>
               </div>
-              <p class="proj-desc" data-es="AHOTSAK es una intervención cultural, educativa y social diseñada para recuperar, proteger y visibilizar las lenguas, memorias y culturas minoritarias que conviven en Gipuzkoa. El proyecto combina producción audiovisual, mediación expositiva, creación escénica y recursos pedagógicos, para crear experiencias accesibles y emocionales que activen a la ciudadanía y promuevan la empatía, la diversidad y la interculturalidad." data-eu="AHOTSAK esku-hartze kultural, hezitzaile eta soziala da, Gipuzkoan elkarrekin bizi diren hizkuntza, memoria eta kultura gutxituak berreskuratu, babestu eta ikusarazteko diseinatua. Proiektuak ikus-entzunezko ekoizpena, erakusketa-bitartekaritza, sorkuntza eszenikoa eta baliabide pedagogikoak uztartzen ditu, esperientzia irisgarriak eta emozionalak sortzeko." data-en="AHOTSAK is a cultural, educational and social intervention designed to recover, protect and make visible the minority languages, memories and cultures that coexist in Gipuzkoa. The project combines audiovisual production, exhibition mediation, scenic creation and pedagogical resources to create accessible and emotional experiences.">AHOTSAK es una intervención cultural, educativa y social diseñada para recuperar, proteger y visibilizar las lenguas, memorias y culturas minoritarias que conviven en Gipuzkoa. El proyecto combina producción audiovisual, mediación expositiva, creación escénica y recursos pedagógicos, para crear experiencias accesibles y emocionales que activen a la ciudadanía y promuevan la empatía, la diversidad y la interculturalidad.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="AHOTSAK es una intervención cultural, educativa y social diseñada para recuperar, proteger y visibilizar las lenguas, memorias y culturas minoritarias que conviven en Gipuzkoa. El proyecto combina producción audiovisual, mediación expositiva, creación escénica y recursos pedagógicos, para crear experiencias accesibles y emocionales que activen a la ciudadanía y promuevan la empatía, la diversidad y la interculturalidad." data-eu="AHOTSAK esku-hartze kultural, hezitzaile eta soziala da, Gipuzkoan elkarrekin bizi diren hizkuntza, memoria eta kultura gutxituak berreskuratu, babestu eta ikusarazteko diseinatua. Proiektuak ikus-entzunezko ekoizpena, erakusketa-bitartekaritza, sorkuntza eszenikoa eta baliabide pedagogikoak uztartzen ditu, esperientzia irisgarriak eta emozionalak sortzeko." data-en="AHOTSAK is a cultural, educational and social intervention designed to recover, protect and make visible the minority languages, memories and cultures that coexist in Gipuzkoa. The project combines audiovisual production, exhibition mediation, scenic creation and pedagogical resources to create accessible and emotional experiences.">AHOTSAK esku-hartze kultural, hezitzaile eta soziala da, Gipuzkoan elkarrekin bizi diren hizkuntza, memoria eta kultura gutxituak berreskuratu, babestu eta ikusarazteko diseinatua. Proiektuak ikus-entzunezko ekoizpena, erakusketa-bitartekaritza, sorkuntza eszenikoa eta baliabide pedagogikoak uztartzen ditu, esperientzia irisgarriak eta emozionalak sortzeko.</p>
+              </div>
+            </article>
 
             <!-- AMORE -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <div class="proj-name">AMORE</div>
+            <article class="proj" id="proj-amore">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text" data-logo-pending="amore"><h3 class="proj-name">AMORE</h3></div>
               </div>
-              <p class="proj-desc" data-es="AMORE es una herramienta digital y social basada en la recopilación de datos reales para garantizar el derecho a la vivienda, promoviendo cooperativas de vivienda y modelos de cesión de uso. Trabaja en colaboración con instituciones públicas y agentes implicados en proyectos sociales, con el objetivo de desarrollar modelos habitacionales basados en la vida comunitaria que fortalezcan el barrio, mantengan precios asequibles y aporten soluciones innovadoras." data-eu="AMORE datu bilketa errealetan oinarritutako tresna digital eta soziala da, etxebizitza eskubidea bermatzeko, etxebizitza kooperatibak eta erabilera-lagapeneko ereduak sustatuz. Instituzio publikoekin eta gizarte-proiektuetan inplikatutako eragileekin elkarlanean, auzo-bizitzan oinarritutako etxebizitza-eredu sozialak garatzen ditu." data-en="AMORE is a digital and social tool based on real data collection to guarantee the right to housing, promoting housing cooperatives and use-assignment models. Working with public institutions and social project stakeholders, it develops community-based housing models that strengthen neighbourhoods and provide innovative solutions.">AMORE es una herramienta digital y social basada en la recopilación de datos reales para garantizar el derecho a la vivienda, promoviendo cooperativas de vivienda y modelos de cesión de uso. Trabaja en colaboración con instituciones públicas y agentes implicados en proyectos sociales, con el objetivo de desarrollar modelos habitacionales basados en la vida comunitaria que fortalezcan el barrio, mantengan precios asequibles y aporten soluciones innovadoras.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="AMORE es una herramienta digital y social basada en la recopilación de datos reales para garantizar el derecho a la vivienda, promoviendo cooperativas de vivienda y modelos de cesión de uso. Trabaja en colaboración con instituciones públicas y agentes implicados en proyectos sociales, con el objetivo de desarrollar modelos habitacionales basados en la vida comunitaria que fortalezcan el barrio, mantengan precios asequibles y aporten soluciones innovadoras." data-eu="AMORE datu bilketa errealetan oinarritutako tresna digital eta soziala da, etxebizitza eskubidea bermatzeko, etxebizitza kooperatibak eta erabilera-lagapeneko ereduak sustatuz. Instituzio publikoekin eta gizarte-proiektuetan inplikatutako eragileekin elkarlanean, auzo-bizitzan oinarritutako etxebizitza-eredu sozialak garatzen ditu." data-en="AMORE is a digital and social tool based on real data collection to guarantee the right to housing, promoting housing cooperatives and use-assignment models. Working with public institutions and social project stakeholders, it develops community-based housing models that strengthen neighbourhoods and provide innovative solutions.">AMORE datu bilketa errealetan oinarritutako tresna digital eta soziala da, etxebizitza eskubidea bermatzeko, etxebizitza kooperatibak eta erabilera-lagapeneko ereduak sustatuz. Instituzio publikoekin eta gizarte-proiektuetan inplikatutako eragileekin elkarlanean, auzo-bizitzan oinarritutako etxebizitza-eredu sozialak garatzen ditu.</p>
+              </div>
+            </article>
 
             <!-- KEMAN -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <div class="proj-name">KEMAN</div>
+            <article class="proj" id="proj-keman">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text" data-logo-pending="keman"><h3 class="proj-name">KEMAN</h3></div>
               </div>
-              <p class="proj-desc" data-es="KEMAN nace de la necesidad de crear espacios seguros y reales donde las mujeres se sientan escuchadas, protegidas y libres de expresarse. El proyecto usa el arte y la cultura como herramienta de cuidado, encuentro y transformación social. A través de talleres, materiales culturales y espacios comunitarios, KEMAN convierte la creatividad en una red de conexión, sanación y apoyo mutuo." data-eu="KEMAN emakumeak entzunak, babestuak eta beren burua adierazteko aske sentituko diren gune seguru eta errealak sortzeko beharretik jaio da. Proiektuak artea eta kultura zaintzarako, topaketarako eta gizarte-eraldaketarako tresna gisa erabiltzen ditu. Tailerren, kultur materialen eta komunitate-guneen bidez, sormena elkar konektatzeko eta elkarri laguntzeko sareak eraikitzeko modu bihurtzen du." data-en="KEMAN was born from the need to create safe, real spaces where women feel heard, protected and free to express themselves. The project uses art and culture as tools for care, encounter and social transformation. Through workshops, cultural materials and community spaces, creativity becomes a network of connection and mutual support.">KEMAN nace de la necesidad de crear espacios seguros y reales donde las mujeres se sientan escuchadas, protegidas y libres de expresarse. El proyecto usa el arte y la cultura como herramienta de cuidado, encuentro y transformación social. A través de talleres, materiales culturales y espacios comunitarios, KEMAN convierte la creatividad en una red de conexión, sanación y apoyo mutuo.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="KEMAN nace de la necesidad de crear espacios seguros y reales donde las mujeres se sientan escuchadas, protegidas y libres de expresarse. El proyecto usa el arte y la cultura como herramienta de cuidado, encuentro y transformación social. A través de talleres, materiales culturales y espacios comunitarios, KEMAN convierte la creatividad en una red de conexión, sanación y apoyo mutuo." data-eu="KEMAN emakumeak entzunak, babestuak eta beren burua adierazteko aske sentituko diren gune seguru eta errealak sortzeko beharretik jaio da. Proiektuak artea eta kultura zaintzarako, topaketarako eta gizarte-eraldaketarako tresna gisa erabiltzen ditu. Tailerren, kultur materialen eta komunitate-guneen bidez, sormena elkar konektatzeko eta elkarri laguntzeko sareak eraikitzeko modu bihurtzen du." data-en="KEMAN was born from the need to create safe, real spaces where women feel heard, protected and free to express themselves. The project uses art and culture as tools for care, encounter and social transformation. Through workshops, cultural materials and community spaces, creativity becomes a network of connection and mutual support.">KEMAN emakumeak entzunak, babestuak eta beren burua adierazteko aske sentituko diren gune seguru eta errealak sortzeko beharretik jaio da. Proiektuak artea eta kultura zaintzarako, topaketarako eta gizarte-eraldaketarako tresna gisa erabiltzen ditu. Tailerren, kultur materialen eta komunitate-guneen bidez, sormena elkar konektatzeko eta elkarri laguntzeko sareak eraikitzeko modu bihurtzen du.</p>
+              </div>
+            </article>
 
             <!-- KUIR -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="https://www.instagram.com/kuir.eus/" target="_blank" rel="noopener noreferrer" aria-label="Kuir"><img class="proj-logo" src="images/logos/kuir.png?v=3" alt="KUIR logo" loading="lazy"></a>
-                <div class="proj-links">
+            <article class="proj" id="proj-kuir">
+              <div class="proj-mark">
+                <a href="https://www.instagram.com/kuir.eus/" target="_blank" rel="noopener noreferrer" class="proj-logo-box"><img class="proj-logo" src="images/logos/kuir.png?v=4" alt="Kuir" loading="lazy"></a>
+                <h3 class="visually-hidden">Kuir</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Kuir es un proyecto creado para visibilizar y sensibilizar sobre la realidad de las personas LGTB, con tres líneas de trabajo: emprendizaje (espacios para analizar el mundo laboral poniendo a las personas LGTB en el centro), educación (escape rooms para transmitir conocimiento y normalización a jóvenes) y creación (una exposición de arte con artistas vascos para mostrar la historia del movimiento LGTB)." data-eu="Kuir LGTB pertsonen errealitatea ikusarazteko eta sentsibilizatzeko sortutako proiektua da, 3 lan lerro nagusirekin: ekintzailetza (LGTB pertsonak erdigunean jarriz lan mundua aztertzeko espazioak), hezkuntza (gazte/nerabeentzako scape roomak) eta sorkuntza (euskal artistekin LGTB mugimenduaren historia erakusteko arte erakusketa)." data-en="Kuir is a project created to raise visibility and awareness of LGBT people&#x27;s reality, with three lines of work: entrepreneurship (spaces to analyse the world of work centring LGBT people), education (escape rooms to transmit knowledge and normalisation to young people) and creation (an art exhibition with Basque artists showing the history of the LGBT movement).">Kuir LGTB pertsonen errealitatea ikusarazteko eta sentsibilizatzeko sortutako proiektua da, 3 lan lerro nagusirekin: ekintzailetza (LGTB pertsonak erdigunean jarriz lan mundua aztertzeko espazioak), hezkuntza (gazte/nerabeentzako scape roomak) eta sorkuntza (euskal artistekin LGTB mugimenduaren historia erakusteko arte erakusketa).</p>
+                <div class="proj-contact">
                   <a href="https://www.instagram.com/kuir.eus/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Kuir" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="Kuir es un proyecto creado para visibilizar y sensibilizar sobre la realidad de las personas LGTB, con tres líneas de trabajo: emprendizaje (espacios para analizar el mundo laboral poniendo a las personas LGTB en el centro), educación (escape rooms para transmitir conocimiento y normalización a jóvenes) y creación (una exposición de arte con artistas vascos para mostrar la historia del movimiento LGTB)." data-eu="Kuir LGTB pertsonen errealitatea ikusarazteko eta sentsibilizatzeko sortutako proiektua da, 3 lan lerro nagusirekin: ekintzailetza (LGTB pertsonak erdigunean jarriz lan mundua aztertzeko espazioak), hezkuntza (gazte/nerabeentzako scape roomak) eta sorkuntza (euskal artistekin LGTB mugimenduaren historia erakusteko arte erakusketa)." data-en="Kuir is a project created to raise visibility and awareness of LGBT people's reality, with three lines of work: entrepreneurship (spaces to analyse the world of work centring LGBT people), education (escape rooms to transmit knowledge and normalisation to young people) and creation (an art exhibition with Basque artists showing the history of the LGBT movement).">Kuir es un proyecto creado para visibilizar y sensibilizar sobre la realidad de las personas LGTB, con tres líneas de trabajo: emprendizaje (espacios para analizar el mundo laboral poniendo a las personas LGTB en el centro), educación (escape rooms para transmitir conocimiento y normalización a jóvenes) y creación (una exposición de arte con artistas vascos para mostrar la historia del movimiento LGTB).</p>
-            </div>
+            </article>
 
           </div>
         </div>
@@ -510,7 +509,7 @@
             <span class="accordion-number">03</span>
             <div>
               <div class="accordion-cat-title" data-es="Creación y Cultura" data-eu="Sorkuntza eta Kultura" data-en="Creation &amp; Culture">Creación y Cultura</div>
-              <div class="accordion-cat-sub" data-es="4 proyectos" data-eu="4 proiektu" data-en="4 projects">4 proyectos</div>
+              <div class="accordion-cat-sub" data-es="5 proyectos" data-eu="5 proiektu" data-en="5 projects">5 proiektu</div>
             </div>
           </div>
           <div class="accordion-icon">
@@ -520,44 +519,70 @@
         <div class="accordion-panel" id="panel-acc-3">
           <div style="border-top: 1px solid #e8f4fb;">
 
-            <!-- HSTLR -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="https://www.instagram.com/hustler.recordss/" target="_blank" rel="noopener noreferrer" aria-label="Hstlr"><img class="proj-logo" src="images/logos/hstlr.png?v=3" alt="HSTLR logo" loading="lazy"></a>
-                <div class="proj-links">
-                  <a href="https://www.instagram.com/hustler.recordss/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Hstlr" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <!-- HUSTLER RECORDS -->
+            <article class="proj" id="proj-hustler-records">
+              <div class="proj-mark">
+                <a href="https://hstlr.es/" target="_blank" rel="noopener noreferrer" class="proj-logo-box proj-logo-box--big"><img class="proj-logo" src="images/logos/hstlr.png?v=4" alt="Hustler Records" loading="lazy"></a>
+                <h3 class="visually-hidden">Hustler Records</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Hustler Records es un movimiento de música urbana nacido en Euskal Herria que impulsa el talento emergente y fortalece la cultura urbana local. Es productora de eventos urbanos y agencia de booking y management: conciertos, pop-ups, sesiones de grabación y desarrollo de talento para artistas emergentes. Creatividad, autenticidad, diversidad y ambición son sus valores." data-eu="Hustler Records Euskal Herrian jaiotako musika urbanoaren mugimendua da, sortzen ari den talentua bultzatzen eta tokiko kultura urbanoa indartzen duena. Ekitaldi urbanoen ekoizpen-etxea eta booking eta management agentzia da: kontzertuak, pop-upak, grabazio-saioak eta talentuaren garapena artista berrientzat. Sormena, benetakotasuna, aniztasuna eta anbizioa dira bere balioak." data-en="Hustler Records is an urban music movement born in the Basque Country that boosts emerging talent and strengthens local urban culture. It is an urban events production company and a booking and management agency: concerts, pop-ups, recording sessions and talent development for emerging artists. Creativity, authenticity, diversity and ambition are its values.">Hustler Records Euskal Herrian jaiotako musika urbanoaren mugimendua da, sortzen ari den talentua bultzatzen eta tokiko kultura urbanoa indartzen duena. Ekitaldi urbanoen ekoizpen-etxea eta booking eta management agentzia da: kontzertuak, pop-upak, grabazio-saioak eta talentuaren garapena artista berrientzat. Sormena, benetakotasuna, aniztasuna eta anbizioa dira bere balioak.</p>
+                <div class="proj-contact">
+                  <a href="https://hstlr.es/" target="_blank" rel="noopener noreferrer" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>hstlr.es</span></a>
+                  <a href="mailto:hstlr.records@gakotc.com" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>hstlr.records@gakotc.com</span></a>
+                  <a href="https://www.instagram.com/hustler.recordss/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Hustler Records" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                  <a href="https://www.tiktok.com/@hustler.recordss" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="TikTok · Hustler Records" title="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.69 5.69 0 0 0-.77-.05 5.73 5.73 0 0 0-5.73 5.73A5.73 5.73 0 0 0 9.86 21a5.73 5.73 0 0 0 5.73-5.73V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.29-1.48z"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="HSTLR es un movimiento de música urbana nacido en Donostia que busca impulsar el talento emergente y fortalecer la cultura urbana local a través de la música, el arte y la comunidad. Nuestro objetivo es ofrecer espacios de expresión y visibilidad a jóvenes artistas, especialmente aquellos que no encuentran oportunidades dentro de los circuitos tradicionales. A través de eventos, sesiones y acciones culturales, promovemos valores como la inclusión, la diversidad y la colaboración." data-eu="HSTLR Donostian jaiotako musika urbanoaren mugimendu bat da, sortu berria den talentua bultzatzea eta tokiko kultura urbanoa indartzea helburu duena, musika, artea eta komunitatea ardatz hartuta. Gure xedea artista gazteei adierazpenerako eta ikusgaitasunerako guneak eskaintzea da, batez ere bide tradizionalean aukerarik aurkitzen ez dutenei. Ekitaldi, saio eta kultur ekintzen bidez, inklusioa, aniztasuna eta lankidetza bezalako balioak sustatzen ditugu." data-en="HSTLR is an urban music movement born in Donostia that seeks to boost emerging talent and strengthen local urban culture through music, art and community. Our goal is to offer spaces of expression and visibility to young artists, especially those who do not find opportunities in traditional circuits. Through events, sessions and cultural actions, we promote inclusion, diversity and collaboration.">HSTLR es un movimiento de música urbana nacido en Donostia que busca impulsar el talento emergente y fortalecer la cultura urbana local a través de la música, el arte y la comunidad. Nuestro objetivo es ofrecer espacios de expresión y visibilidad a jóvenes artistas, especialmente aquellos que no encuentran oportunidades dentro de los circuitos tradicionales. A través de eventos, sesiones y acciones culturales, promovemos valores como la inclusión, la diversidad y la colaboración.</p>
-            </div>
+            </article>
 
             <!-- SINEDY -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <img class="proj-logo" src="images/logos/sinedy.png?v=3" alt="SINEDY logo" loading="lazy">
+            <article class="proj" id="proj-sinedy">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--big"><img class="proj-logo" src="images/logos/sinedy.png?v=4" alt="Sinedy" loading="lazy"></div>
+                <h3 class="visually-hidden">Sinedy</h3>
               </div>
-              <p class="proj-desc" data-es="SINEDY nace de un sueño y de la creencia de que la moda puede generar cambio. Somos una marca con propósito que une diseño, sostenibilidad y comunidad. Creamos bolsos y experiencias, apostando por una moda consciente y responsable. Diseñamos desde la ilusión, la creatividad y por una moda justa. En SINEDY, cada elección forma parte de una nueva manera de vivir la moda." data-eu="SINEDY amets batetik eta modak aldaketa sortzeko duen indarrean sinestetik jaio da. Diseinua, jasangarritasuna eta komunitatea uztartzen dituen marka gara. Poltsak baino gehiago sortzen ditugu: esperientziak, emozioak eta moda kontziente baten aldeko pausoak. Ilusioz, sormenetik eta moda bidezkoago baten alde diseinatzen dugu." data-en="SINEDY was born from a dream and the belief that fashion can generate change. We are a purposeful brand that unites design, sustainability and community. We create bags and experiences, committing to conscious and responsible fashion. We design with passion, creativity and a drive for a fairer fashion industry.">SINEDY nace de un sueño y de la creencia de que la moda puede generar cambio. Somos una marca con propósito que une diseño, sostenibilidad y comunidad. Creamos bolsos y experiencias, apostando por una moda consciente y responsable. Diseñamos desde la ilusión, la creatividad y por una moda justa. En SINEDY, cada elección forma parte de una nueva manera de vivir la moda.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="SINEDY nace de un sueño y de la creencia de que la moda puede generar cambio. Somos una marca con propósito que une diseño, sostenibilidad y comunidad. Creamos bolsos y experiencias, apostando por una moda consciente y responsable. Diseñamos desde la ilusión, la creatividad y por una moda justa. En SINEDY, cada elección forma parte de una nueva manera de vivir la moda." data-eu="SINEDY amets batetik eta modak aldaketa sortzeko duen indarrean sinestetik jaio da. Diseinua, jasangarritasuna eta komunitatea uztartzen dituen marka gara. Poltsak baino gehiago sortzen ditugu: esperientziak, emozioak eta moda kontziente baten aldeko pausoak. Ilusioz, sormenetik eta moda bidezkoago baten alde diseinatzen dugu." data-en="SINEDY was born from a dream and the belief that fashion can generate change. We are a purposeful brand that unites design, sustainability and community. We create bags and experiences, committing to conscious and responsible fashion. We design with passion, creativity and a drive for a fairer fashion industry.">SINEDY amets batetik eta modak aldaketa sortzeko duen indarrean sinestetik jaio da. Diseinua, jasangarritasuna eta komunitatea uztartzen dituen marka gara. Poltsak baino gehiago sortzen ditugu: esperientziak, emozioak eta moda kontziente baten aldeko pausoak. Ilusioz, sormenetik eta moda bidezkoago baten alde diseinatzen dugu.</p>
+              </div>
+            </article>
 
             <!-- FLASH -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <a href="https://flashanalogic.com/" target="_blank" rel="noopener noreferrer" aria-label="Flash"><img class="proj-logo" src="images/logos/flash.png?v=3" alt="FLASH logo" loading="lazy"></a>
-                <div class="proj-links">
-                  <a href="https://flashanalogic.com/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Web · Flash" title="Web"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            <article class="proj" id="proj-flash">
+              <div class="proj-mark">
+                <a href="https://flashanalogic.com/" target="_blank" rel="noopener noreferrer" class="proj-logo-box proj-logo-box--big"><img class="proj-logo" src="images/logos/flash.png?v=4" alt="Flash" loading="lazy"></a>
+                <h3 class="visually-hidden">Flash</h3>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="En FLASH impulsamos la fotografía analógica y experimental como una forma de mirar más lenta, consciente y compartida, y creamos comunidad a su alrededor en Donostia. Organizamos la Semana de la Fotografía Analógica de Donostia-San Sebastián (del 11 al 18 de diciembre de 2026): exposiciones, curso de iniciación, recuperación de negativos de la ciudadanía y escaparates por la ciudad. Hemos colaborado con la Sociedad Fotográfica de Gipuzkoa y el Centro Joven Kontadores, y hemos llevado el proyecto a Nueva York, India y Corea del Sur." data-eu="FLASHen argazkilaritza analogikoa eta esperimentala sustatzen dugu, begiratzeko modu geldoago, kontzienteago eta partekatuago gisa, eta haren inguruan komunitatea sortzen dugu Donostian. Donostiako Argazkilaritza Analogikoaren Astea antolatzen dugu (2026ko abenduaren 11tik 18ra): erakusketak, hastapen-ikastaroa, herritarren negatiboen berreskurapena eta hiriko erakusleihoak. Gipuzkoako Argazkilaritza Elkartearekin eta Kontadores Gazte Zentroarekin elkarlanean aritu gara, eta proiektua New Yorkera, Indiara eta Hego Koreara eraman dugu." data-en="At FLASH we promote analogue and experimental photography as a slower, more conscious and more shared way of looking, and we build community around it in Donostia. We organise the Donostia-San Sebastián Analogue Photography Week (11–18 December 2026): exhibitions, a beginners&#x27; course, the recovery of citizens&#x27; negatives and shop-window displays across the city. We have collaborated with the Gipuzkoa Photographic Society and Centro Joven Kontadores, and have taken the project to New York, India and South Korea.">FLASHen argazkilaritza analogikoa eta esperimentala sustatzen dugu, begiratzeko modu geldoago, kontzienteago eta partekatuago gisa, eta haren inguruan komunitatea sortzen dugu Donostian. Donostiako Argazkilaritza Analogikoaren Astea antolatzen dugu (2026ko abenduaren 11tik 18ra): erakusketak, hastapen-ikastaroa, herritarren negatiboen berreskurapena eta hiriko erakusleihoak. Gipuzkoako Argazkilaritza Elkartearekin eta Kontadores Gazte Zentroarekin elkarlanean aritu gara, eta proiektua New Yorkera, Indiara eta Hego Koreara eraman dugu.</p>
+                <div class="proj-contact">
+                  <a href="https://flashanalogic.com/" target="_blank" rel="noopener noreferrer" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>flashanalogic.com</span></a>
+                  <a href="mailto:info@flashanalogic.com" class="proj-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>info@flashanalogic.com</span></a>
                   <a href="https://www.instagram.com/flash.analogic/" target="_blank" rel="noopener noreferrer" class="proj-link" aria-label="Instagram · Flash" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
                 </div>
               </div>
-              <p class="proj-desc" data-es="En Flash impulsamos la fotografía analógica y experimental como una forma de crear más consciente y un encuentro entre técnica, identidad y experimentación. Apostamos por crear comunidad alrededor de la fotografía y por mantener vivos procesos que todavía tienen mucho que aportar al presente. Hemos colaborado con la Sociedad Fotográfica de Gipuzkoa y el Centro Joven Kontadores, además de llevar el proyecto a destinos como Nueva York, India y Corea del Sur." data-eu="Flashen argazkilaritza analogikoa eta esperimentala sustatzen dugu, sorkuntza modu kontzienteago baten ulertuta eta teknikaren zein esperimentazioaren arteko topagune gisa. Argazkilaritzaren inguruan komunitatea sortzearen alde egiten dugu. GIPUZKOAKO ARGAZKILARITZA ELKARTEArekin eta Kontadores Gazte Zentroarekin elkarlanean aritu gara, baita proiektua New York City, India eta Hego Korearako eraman duten nazioarteko partnerrekin ere." data-en="At Flash we promote analogue and experimental photography as a more conscious way of creating — a meeting point between technique, identity and experimentation. We believe in building community around photography and keeping processes alive that still have much to contribute. We have collaborated with the Gipuzkoa Photographic Society and Centro Joven Kontadores, as well as international partners who have taken the project to New York, India and South Korea.">En Flash impulsamos la fotografía analógica y experimental como una forma de crear más consciente y un encuentro entre técnica, identidad y experimentación. Apostamos por crear comunidad alrededor de la fotografía y por mantener vivos procesos que todavía tienen mucho que aportar al presente. Hemos colaborado con la Sociedad Fotográfica de Gipuzkoa y el Centro Joven Kontadores, además de llevar el proyecto a destinos como Nueva York, India y Corea del Sur.</p>
-            </div>
+            </article>
 
             <!-- SONDBOX -->
-            <div class="proj-entry px-6 sm:px-10 py-6">
-              <div class="pb-2 sm:pb-0 sm:pr-8 sm:pt-0.5">
-                <img class="proj-logo" src="images/logos/sondbox.png?v=3" alt="SONDBOX logo" loading="lazy">
+            <article class="proj" id="proj-sondbox">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--wide"><img class="proj-logo" src="images/logos/sondbox.png?v=4" alt="Sondbox" loading="lazy"></div>
+                <h3 class="visually-hidden">Sondbox</h3>
               </div>
-              <p class="proj-desc" data-es="SONDBOX es un ecosistema musical híbrido diseñado para impulsar a DJs y productores de música electrónica. Conectamos el mundo físico y el digital a través de nuestro container studio, llevando un espacio de producción de calidad allí donde la escena necesita. Ofrecemos radio online, streaming y una activa plataforma de networking global, además de formación especializada y consultoría tecnológica centrada en las herramientas más modernas." data-eu="SONDBOX musika elektronikoko DJak eta ekoizleak bultzatzeko diseinatutako musika-ekosistema hibridoa da. Mundu fisikoa eta digitala konektatzen ditugu gure container studio-aren bidez, kalitatezko ekoizpen-espazio bat eszenak behar duen tokira eramanez. Online irratia, streaming-a eta networking plataforma global aktibo bat eskaintzen ditugu, baita prestakuntza espezializatua eta aholkularitza teknologikoa ere." data-en="SONDBOX is a hybrid music ecosystem designed to empower DJs and electronic music producers. We connect the physical and digital worlds through our container studio, bringing a quality production space wherever the scene needs it. We offer online radio, streaming and an active global networking platform, as well as specialised training and technological consultancy.">SONDBOX es un ecosistema musical híbrido diseñado para impulsar a DJs y productores de música electrónica. Conectamos el mundo físico y el digital a través de nuestro container studio, llevando un espacio de producción de calidad allí donde la escena necesita. Ofrecemos radio online, streaming y una activa plataforma de networking global, además de formación especializada y consultoría tecnológica centrada en las herramientas más modernas.</p>
-            </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="SONDBOX es un ecosistema musical híbrido diseñado para impulsar a DJs y productores de música electrónica. Conectamos el mundo físico y el digital a través de nuestro container studio, llevando un espacio de producción de calidad allí donde la escena necesita. Ofrecemos radio online, streaming y una activa plataforma de networking global, además de formación especializada y consultoría tecnológica centrada en las herramientas más modernas." data-eu="SONDBOX musika elektronikoko DJak eta ekoizleak bultzatzeko diseinatutako musika-ekosistema hibridoa da. Mundu fisikoa eta digitala konektatzen ditugu gure container studio-aren bidez, kalitatezko ekoizpen-espazio bat eszenak behar duen tokira eramanez. Online irratia, streaming-a eta networking plataforma global aktibo bat eskaintzen ditugu, baita prestakuntza espezializatua eta aholkularitza teknologikoa ere." data-en="SONDBOX is a hybrid music ecosystem designed to empower DJs and electronic music producers. We connect the physical and digital worlds through our container studio, bringing a quality production space wherever the scene needs it. We offer online radio, streaming and an active global networking platform, as well as specialised training and technological consultancy.">SONDBOX musika elektronikoko DJak eta ekoizleak bultzatzeko diseinatutako musika-ekosistema hibridoa da. Mundu fisikoa eta digitala konektatzen ditugu gure container studio-aren bidez, kalitatezko ekoizpen-espazio bat eszenak behar duen tokira eramanez. Online irratia, streaming-a eta networking plataforma global aktibo bat eskaintzen ditugu, baita prestakuntza espezializatua eta aholkularitza teknologikoa ere.</p>
+              </div>
+            </article>
+
+            <!-- SUTAN -->
+            <article class="proj" id="proj-sutan">
+              <div class="proj-mark">
+                <div class="proj-logo-box proj-logo-box--text" data-logo-pending="sutan"><h3 class="proj-name">SUTAN</h3></div>
+              </div>
+              <div class="proj-body">
+                <p class="proj-desc" data-es="Pronto añadiremos la información de este proyecto." data-eu="Proiektu honen informazioa laster gehituko dugu." data-en="We will add information about this project soon.">Proiektu honen informazioa laster gehituko dugu.</p>
+              </div>
+            </article>
 
           </div>
         </div>
@@ -583,14 +608,14 @@
         <span data-i18n="abroad.title2">Egonaldia</span> <span style="color:#86B4C4;" data-i18n="abroad.title3">Munduan</span>
       </h2>
       <p class="text-gray-500 max-w-xl mx-auto text-base leading-relaxed" style="font-weight:300;" data-i18n="abroad.desc">
-        Ikastera bidaiatzen dugu. Lau helmugatan berrikuntza, UX eta ongizate organizazionaleko ekosistemak esploratu ditugu.
+        Ikastera bidaiatzen dugu. Euskal Herritik abiatuta, lau helmugatan berrikuntza, UX eta ongizate organizazionaleko ekosistemak esploratu ditugu.
       </p>
     </div>
 
     <!-- Stats -->
     <div class="flex flex-wrap justify-center gap-6 mb-10 fade-in">
       <div class="bg-white rounded-xl px-6 py-4 border border-[#CCE9F6] text-center">
-        <div class="section-title text-3xl" style="color:#598196;">4</div>
+        <div class="section-title text-3xl" style="color:#598196;">5</div>
         <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider font-medium" data-i18n="abroad.stat.countries">Herrialdeak</div>
       </div>
       <div class="bg-white rounded-xl px-6 py-4 border border-[#CCE9F6] text-center">
@@ -629,7 +654,11 @@
         <!-- Country card -->
         <div id="country-panel" class="bg-white rounded-2xl border border-[#CCE9F6] overflow-hidden shadow-lg">
           <div style="position:relative;">
-            <img id="country-img" src="" alt=""/>
+            <img id="country-img" alt="">
+            <div id="country-img-pending" class="country-img-pending" hidden>
+              <span>EH</span>
+              <small data-i18n="abroad.photo.pending">Argazkia laster</small>
+            </div>
             <div style="position:absolute;top:12px;left:12px;">
               <span id="country-year" class="tag tag-dark"></span>
             </div>
@@ -725,6 +754,10 @@
             <button type="submit" class="btn-primary w-full text-center justify-center" id="submit-btn">
               Enviar mensaje →
             </button>
+            <p class="form-privacy">
+              <span data-i18n="contact.form.privacy">Bidaltzean, zure posta-aplikazioa irekiko da mezua gakoteamcompany@gakotc.com helbidera bidaltzeko. GAKOk zure datuak zure eskaerari erantzuteko soilik erabiliko ditu.</span>
+              <a href="#privacy" onclick="goTo('privacy'); return false;" data-i18n="footer.privacy">Pribatutasun Politika</a>
+            </p>
           </form>
         </div>
       </div>
@@ -742,20 +775,23 @@
     <div class="grid md:grid-cols-4 gap-12 mb-12">
       <!-- Brand -->
       <div class="md:col-span-2">
-        <div class="flex items-end gap-1 mb-4">
-          <div class="leading-none">
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#86B4C4; letter-spacing:0.08em;">GA</div>
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#598196; letter-spacing:0.08em; margin-top:-4px;">KO</div>
-          </div>
-          <div style="width:5px; height:5px; border-radius:50%; background:#86B4C4; margin-bottom:8px;"></div>
+        <div class="gako-logo gako-logo--footer mb-4" role="img" aria-label="GAKO">
+          <span class="gako-logo-word"><span class="gako-logo-ga">GA</span><span class="gako-logo-ko">KO</span></span>
+          <span class="gako-logo-dot" aria-hidden="true"></span>
         </div>
         <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-6" style="font-weight:300;" data-i18n="footer.desc">
           Talde ekintzaile independentea, lurraldearen etorkizuna sormena eta ilusioarekin eraikitzen.
         </p>
-        <!-- Social -->
-        <div class="flex gap-3">
-          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <!-- Social + email -->
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gakoteamcompany@gakotc.com" class="footer-mail" aria-label="Email: gakoteamcompany@gakotc.com">
+            <span class="social-btn" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span>gakoteamcompany@gakotc.com</span>
           </a>
         </div>
       </div>
@@ -764,7 +800,7 @@
       <div>
         <h4 style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.1em; color:#fff; margin-bottom:1rem;" data-i18n="footer.company">Enpresa</h4>
         <ul class="space-y-3">
-          <li><a href="#" onclick="goTo('inicio'); setTimeout(()=>document.getElementById('quienes').scrollIntoView({behavior:'smooth'}),350); return false;" class="footer-link" data-i18n="footer.about">Nor Gara</a></li>
+          <li><a href="#quienes" onclick="scrollToSection('quienes'); return false;" class="footer-link" data-i18n="footer.about">Nor Gara</a></li>
           <li><a href="#" onclick="goTo('equipo'); return false;" class="footer-link" data-i18n="footer.team">Gure Taldea</a></li>
           <li><a href="#" onclick="goTo('extranjero'); return false;" class="footer-link" data-i18n="footer.abroad">Atzerriko Egonaldia</a></li>
         </ul>
@@ -1052,19 +1088,22 @@
     <div class="grid md:grid-cols-4 gap-12 mb-12">
       <!-- Brand -->
       <div class="md:col-span-2">
-        <div class="flex items-end gap-1 mb-4">
-          <div class="leading-none">
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#86B4C4; letter-spacing:0.08em;">GA</div>
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#598196; letter-spacing:0.08em; margin-top:-4px;">KO</div>
-          </div>
-          <div style="width:5px; height:5px; border-radius:50%; background:#86B4C4; margin-bottom:8px;"></div>
+        <div class="gako-logo gako-logo--footer mb-4" role="img" aria-label="GAKO">
+          <span class="gako-logo-word"><span class="gako-logo-ga">GA</span><span class="gako-logo-ko">KO</span></span>
+          <span class="gako-logo-dot" aria-hidden="true"></span>
         </div>
         <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-6" style="font-weight:300;" data-i18n="footer.desc">
           Talde ekintzaile independentea, lurraldearen etorkizuna sormena eta ilusioarekin eraikitzen.
         </p>
-        <div class="flex gap-3">
-          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gakoteamcompany@gakotc.com" class="footer-mail" aria-label="Email: gakoteamcompany@gakotc.com">
+            <span class="social-btn" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span>gakoteamcompany@gakotc.com</span>
           </a>
         </div>
       </div>
@@ -1160,17 +1199,20 @@
   <div class="max-w-7xl mx-auto px-6">
     <div class="grid md:grid-cols-4 gap-12 mb-12">
       <div class="md:col-span-2">
-        <div class="flex items-end gap-1 mb-4">
-          <div class="leading-none">
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#86B4C4; letter-spacing:0.08em;">GA</div>
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#598196; letter-spacing:0.08em; margin-top:-4px;">KO</div>
-          </div>
-          <div style="width:5px; height:5px; border-radius:50%; background:#86B4C4; margin-bottom:8px;"></div>
+        <div class="gako-logo gako-logo--footer mb-4" role="img" aria-label="GAKO">
+          <span class="gako-logo-word"><span class="gako-logo-ga">GA</span><span class="gako-logo-ko">KO</span></span>
+          <span class="gako-logo-dot" aria-hidden="true"></span>
         </div>
         <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-6" style="font-weight:300;" data-i18n="footer.desc">Talde ekintzaile independentea, lurraldearen etorkizuna sormena eta ilusioarekin eraikitzen.</p>
-        <div class="flex gap-3">
-          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gakoteamcompany@gakotc.com" class="footer-mail" aria-label="Email: gakoteamcompany@gakotc.com">
+            <span class="social-btn" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span>gakoteamcompany@gakotc.com</span>
           </a>
         </div>
       </div>
@@ -1308,17 +1350,20 @@
   <div class="max-w-7xl mx-auto px-6">
     <div class="grid md:grid-cols-4 gap-12 mb-12">
       <div class="md:col-span-2">
-        <div class="flex items-end gap-1 mb-4">
-          <div class="leading-none">
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#86B4C4; letter-spacing:0.08em;">GA</div>
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.4rem; line-height:1; color:#598196; letter-spacing:0.08em; margin-top:-4px;">KO</div>
-          </div>
-          <div style="width:5px; height:5px; border-radius:50%; background:#86B4C4; margin-bottom:8px;"></div>
+        <div class="gako-logo gako-logo--footer mb-4" role="img" aria-label="GAKO">
+          <span class="gako-logo-word"><span class="gako-logo-ga">GA</span><span class="gako-logo-ko">KO</span></span>
+          <span class="gako-logo-dot" aria-hidden="true"></span>
         </div>
         <p class="text-gray-400 text-sm leading-relaxed max-w-xs mb-6" style="font-weight:300;" data-i18n="footer.desc">Talde ekintzaile independentea, lurraldearen etorkizuna sormena eta ilusioarekin eraikitzen.</p>
-        <div class="flex gap-3">
-          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/gakotc/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gakoteamcompany@gakotc.com" class="footer-mail" aria-label="Email: gakoteamcompany@gakotc.com">
+            <span class="social-btn" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <span>gakoteamcompany@gakotc.com</span>
           </a>
         </div>
       </div>
@@ -1363,6 +1408,6 @@
 </div>
 
 <script src="js/vendor/leaflet.js"></script>
-<script src="js/script.js?v=2"></script>
+<script src="js/script.js?v=4"></script>
 </body>
 </html>
